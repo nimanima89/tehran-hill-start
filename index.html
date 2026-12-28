@@ -386,6 +386,12 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#04060d;colo
 #armHint b{color:var(--gold)}
 @keyframes armPulse{0%,100%{opacity:.65}50%{opacity:1}}
 
+.dbar{height:4px;border-radius:3px;background:rgba(255,255,255,.14);margin-top:6px;overflow:hidden}
+.dbar i{display:block;height:100%;width:50%;border-radius:3px;background:#37e08a;transition:width .15s linear,background .2s}
+#distBox.warn .dbar i{background:#ffb01f}
+#distBox.danger .dbar i{background:#ff4d5e}
+#truckChip.danger b{color:#ff6b78}
+
 </style>
 </head>
 <body>
@@ -403,15 +409,16 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#04060d;colo
             <div class="chip gold"><span class="ico">🪙</span><b id="hudCoins">0</b></div>
           </div>
           <div id="hudLeft">
-            <div class="chip lvl"><span class="ico">🏁</span>مرحله <b id="hudLevel">1</b></div>
+            <div class="chip lvl"><span class="ico">🛣️</span><b id="hudLevel">0</b> متر</div>
             <div class="chip"><span class="ico">⏱</span><b id="hudTime">0:00</b></div>
             <div class="chip hearts" id="hudHearts">❤️❤️❤️</div>
           </div>
         </div>
 
         <div id="distBox">
-          <div class="dnum"><span id="distVal">80</span><small>سانتی‌متر</small></div>
-          <div class="dlbl">فاصله تا کامیون</div>
+          <div class="dnum"><span id="distVal">7.5</span><small>متر</small></div>
+          <div class="dlbl">فاصله تا ماشین جلو</div>
+          <div class="dbar"><i id="distBar"></i></div>
         </div>
 
         <div id="feedback"></div>
@@ -420,9 +427,10 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#04060d;colo
         <div id="miniInfo">
           <div class="m"><span>دنده</span> <b id="miniGear">خلاص</b></div>
           <div class="m"><span>سرعت</span> <b id="miniSpeed">0</b></div>
+          <div class="m" id="truckChip"><span>🚚 کامیون</span> <b id="miniTruck">3.0</b></div>
         </div>
 
-        <div id="armHint">🦶 برای شروع، پدال <b>ترمز</b> را بگیر</div>
+        <div id="armHint">برای شروع، پدال <b>ترمز</b> را بگیر</div>
         <button class="corner-btn" id="btnPause" style="left:8px;top:118px" title="منو">☰</button>
       </div>
 
@@ -587,16 +595,17 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#04060d;colo
       <div class="body">
         <div class="card">
           <div class="sec-title" style="margin-top:2px">هدف</div>
-          <div class="help-item"><div class="k">🏁</div><div class="d">ماشین روی سربالایی ایستاده و کامیون دقیقاً پشت سرت است. تا چراغ قرمز است جای خودت را نگه دار؛ وقتی سبز شد بدون عقب رفتن راه بیفت.</div></div>
-          <div class="help-item"><div class="k">⚠️</div><div class="d">اگر عقب بروی فاصله تا کامیون کم می‌شود. صفر شدن فاصله = تصادف و از دست دادن جان.</div></div>
-          <div class="help-item"><div class="k">♾️</div><div class="d">بازی بی‌نهایت است و هر ۶۰ ثانیه یک پله سخت‌تر می‌شود: شیب تندتر، کامیون نزدیک‌تر، چراغ سبز کوتاه‌تر.</div></div>
+          <div class="help-item"><div class="k">🚗</div><div class="d">در سربالایی تهران پشت یک ماشین حرکت می‌کنی. فاصله‌ات را با آن حفظ کن؛ اگر به آن بزنی جان از دست می‌دهی.</div></div>
+          <div class="help-item"><div class="k">🚚</div><div class="d">کامیون کمپرسی چسبیده به عقب توست. هر بار که عقب بروی به تو نزدیک‌تر می‌شود.</div></div>
+          <div class="help-item"><div class="k">♾️</div><div class="d">بازی بی‌نهایت است: امتیاز با مسافت بالا می‌رود و هر ۶۰ ثانیه شیب و ترافیک سخت‌تر می‌شود.</div></div>
+          <div class="help-item"><div class="k">🎯</div><div class="d">در فاصلهٔ ایمن (۲ تا ۵ متر) رانندگی کنی، پاداش «رانندگی تمیز» می‌گیری.</div></div>
         </div>
         <div class="card">
           <div class="sec-title" style="margin-top:2px">کنترل‌ها</div>
           <div class="help-item"><div class="k">کلاچ</div><div class="d">پدال آبی. کامل فشار بده = کلاچ گرفته. کم‌کم رها کن تا <b>نیم‌کلاچ</b> بگیری.</div></div>
           <div class="help-item"><div class="k">ترمز</div><div class="d">پدال قرمز. در سربالایی ماشین را نگه می‌دارد. اگر آزاد کنی و گاز ندادی، عقب می‌روی.</div></div>
           <div class="help-item"><div class="k">گاز</div><div class="d">پدال زرد. با نیم‌کلاچ آرام گاز بده تا دور موتور بالا بیاید و ماشین راه بیفتد.</div></div>
-          <div class="help-item"><div class="k">دنده</div><div class="d">دسته دنده سمت راست کابین: خلاص، ۱، ۲، ۳. با دنده ۱ شروع کن. (کلید 1/2/3 و N هم کار می‌کند)</div></div>
+          <div class="help-item"><div class="k">دنده</div><div class="d">دسته دنده پایین کابین: خلاص، ۱، ۲، ۳. گاز که خورد و دور بالا رفت، دنده عوض کن. (کلید 1/2/3 و N هم کار می‌کند)</div></div>
           <div class="help-item"><div class="k">استارت</div><div class="d">اگر موتور خاموش شد، کلاچ را کامل بگیر و استارت بزن.</div></div>
         </div>
         <div class="card">
@@ -616,13 +625,13 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#04060d;colo
       </div>
       <div class="body">
         <div style="font-size:40px;margin-bottom:2px" id="overEmoji">💥</div>
-        <div class="over-big" id="overTitle">به کامیون زدی!</div>
-        <div class="over-sub" id="overSub">فاصله صفر شد — دفعه بعد کمتر عقب برو</div>
+        <div class="over-big" id="overTitle">پایان مسیر!</div>
+        <div class="over-sub" id="overSub">—</div>
         <div class="res-grid">
           <div class="res"><div class="l">امتیاز</div><div class="v" id="overScore">0</div></div>
           <div class="res"><div class="l">سکه</div><div class="v" id="overCoins">0</div></div>
           <div class="res"><div class="l">بهترین امتیاز</div><div class="v" id="overBest">0</div></div>
-          <div class="res"><div class="l">مرحله</div><div class="v" id="overLevel">1</div></div>
+          <div class="res"><div class="l">کمبو</div><div class="v" id="overLevel">0</div></div>
         </div>
         <div class="row-btns" style="margin-top:16px">
           <button class="btn gold" id="btnRetry">🔄 دوباره</button>
@@ -689,85 +698,476 @@ const hubOf   = id => HUBS.find(p=>p.id===id) || HUBS[0];
 
 /* ---------- ساخت پروفایل بدنه از پارامترها ----------
    fx: 0=عقب ، 1=جلو ؛ fy: 0=زمین ، 1=سقف */
+/* =====================================================================
+   خودروهای ایرانی — مدل‌های برداری با نسبت‌های واقعی
+   نقاط پروفایل بر اساس عکس‌های واقعی هر خودرو کالیبره شده‌اند:
+   fx: 0=عقب جلو ۱=دماغه  |  fy: 0=زمین ۱=سقف
+   ===================================================================== */
+
+/* پروفایل بدنه را از پارامترهای هر مدل می‌سازد */
 function buildProfile(p){
   const pts=[];
-  pts.push([1-p.frontIn, 0.155]);              // پایین سپر جلو
-  pts.push([0.998, p.noseFy]);                 // نوک جلو
-  pts.push([0.955, p.hoodFy]);                 // جلوی کاپوت
-  pts.push([p.hoodFx, p.hoodFy+p.cowlRise]);   // پای شیشه
-  pts.push([p.roofA, p.roofFy]);               // بالای شیشه جلو
-  pts.push([p.roofB, p.roofFy]);               // انتهای سقف
-  if(p.style==='hatch'){
-    pts.push([p.rgFx, p.beltFy+0.20]);
-    pts.push([p.tailFx, p.tailFy]);
-    pts.push([p.tailFx-0.01, p.beltFy-0.12]);
+  // ── دماغه و سپر جلو
+  pts.push([1-p.frontIn*0.4, 0.150]);
+  pts.push([1-p.frontIn*0.1, p.bumpTop]);
+  pts.push([0.992, p.noseY]);
+  pts.push([p.hoodX, p.hoodY]);              // لبهٔ جلوی کاپوت
+  // ── کاپوت تا پای شیشه
+  pts.push([p.cowlX, p.cowlY]);
+  // ── شیشهٔ جلو تا سقف
+  pts.push([p.wsTopX, p.roofY]);
+  // ── سقف
+  pts.push([p.roofBX, p.roofY]);
+  // ── عقب: هاچبک یا صندوق‌دار
+  if(p.hatch){
+    pts.push([p.hatchX, p.hatchY]);          // پای شیشهٔ عقب (لبهٔ هاچبک)
+    pts.push([p.tailTopX, p.tailTopY]);
   }else{
-    pts.push([p.rgFx, p.beltFy+0.045]);        // پای شیشه عقب
-    pts.push([p.tailFx, p.trunkFy]);           // لبه صندوق
-    pts.push([p.tailFx-0.006, p.trunkFy-0.10]);
+    pts.push([p.rgX, p.beltY+0.035]);        // پای شیشهٔ عقب
+    pts.push([p.deckX, p.deckY]);            // لبهٔ صندوق
+    pts.push([p.tailTopX, p.tailTopY]);
   }
-  pts.push([0.016, p.beltFy-0.15]);
-  pts.push([0.010, 0.155]);
+  const tBot = (p.deckY || p.tailTopY || 0.55)*0.60;
+  pts.push([p.tailX, tBot]);
+  pts.push([p.tailX, 0.150]);
   return pts;
 }
 
-/* ---------- مدل‌ها ---------- */
+/* ---------- مدل‌ها (ابعاد واقعی، متر) ---------- */
 const CAR_DEFS = [
-  { id:'pride', name:'پراید', full:'سایپا پراید ۱۳۱', cost:0, L:3.94, H:1.44, wheelR:0.285,
-    axleF:0.79, axleR:0.205, power:1.0, mass:920,
-    p:{style:'notch', frontIn:0.02, noseFy:0.37, hoodFy:0.545, hoodFx:0.70, cowlRise:0.03,
-       roofA:0.605, roofB:0.235, roofFy:1.0, beltFy:0.60, rgFx:0.115, tailFx:0.028,
-       trunkFy:0.635, tailFy:0}, head:'rect', grille:'slat', tail:'rect', trim:'black'},
-  { id:'tiba', name:'تیبا', full:'سایپا تیبا', cost:900, L:4.02, H:1.45, wheelR:0.29,
-    axleF:0.79, axleR:0.205, power:1.03, mass:950,
-    p:{style:'notch', frontIn:0.03, noseFy:0.35, hoodFy:0.55, hoodFx:0.705, cowlRise:0.035,
-       roofA:0.60, roofB:0.245, roofFy:1.0, beltFy:0.60, rgFx:0.12, tailFx:0.03,
-       trunkFy:0.66, tailFy:0}, head:'round', grille:'slat', tail:'rect', trim:'black'},
-  { id:'saipa111', name:'سایپا ۱۱۱', full:'سایپا ۱۱۱', cost:1500, L:3.56, H:1.44, wheelR:0.275,
-    axleF:0.80, axleR:0.195, power:1.02, mass:880,
-    p:{style:'hatch', frontIn:0.03, noseFy:0.36, hoodFy:0.54, hoodFx:0.71, cowlRise:0.03,
-       roofA:0.60, roofB:0.215, roofFy:1.0, beltFy:0.60, rgFx:0.085, tailFx:0.035,
-       trunkFy:0, tailFy:0.50}, head:'round', grille:'slat', tail:'rect', trim:'black'},
-  { id:'p206', name:'پژو ۲۰۶', full:'پژو ۲۰۶ تیپ ۵', cost:2400, L:3.83, H:1.42, wheelR:0.285,
-    axleF:0.795, axleR:0.20, power:1.10, mass:1000,
-    p:{style:'hatch', frontIn:0.045, noseFy:0.34, hoodFy:0.50, hoodFx:0.755, cowlRise:0.05,
-       roofA:0.625, roofB:0.215, roofFy:0.99, beltFy:0.585, rgFx:0.10, tailFx:0.045,
-       trunkFy:0, tailFy:0.545}, head:'slim', grille:'slim', tail:'diag', trim:'black'},
-  { id:'rana', name:'رانا', full:'ایران خودرو رانا', cost:2900, L:4.24, H:1.44, wheelR:0.29,
-    axleF:0.79, axleR:0.205, power:1.10, mass:1030,
-    p:{style:'notch', frontIn:0.035, noseFy:0.34, hoodFy:0.52, hoodFx:0.735, cowlRise:0.05,
-       roofA:0.615, roofB:0.215, roofFy:0.99, beltFy:0.575, rgFx:0.105, tailFx:0.03,
-       trunkFy:0.635, tailFy:0}, head:'slim', grille:'slim', tail:'diag', trim:'black'},
-  { id:'p207', name:'پژو ۲۰۷', full:'پژو ۲۰۷ صندوق‌دار', cost:3600, L:4.09, H:1.44, wheelR:0.29,
-    axleF:0.795, axleR:0.20, power:1.14, mass:1040,
-    p:{style:'notch', frontIn:0.045, noseFy:0.32, hoodFy:0.50, hoodFx:0.75, cowlRise:0.055,
-       roofA:0.625, roofB:0.215, roofFy:0.985, beltFy:0.575, rgFx:0.105, tailFx:0.035,
-       trunkFy:0.645, tailFy:0}, head:'slim', grille:'mesh', tail:'diag', trim:'black'},
-  { id:'samand', name:'سمند', full:'سمنـد ال‌ایکس', cost:4100, L:4.52, H:1.42, wheelR:0.30,
-    axleF:0.80, axleR:0.20, power:1.18, mass:1120,
-    p:{style:'notch', frontIn:0.03, noseFy:0.33, hoodFy:0.51, hoodFx:0.745, cowlRise:0.05,
-       roofA:0.625, roofB:0.20, roofFy:0.98, beltFy:0.565, rgFx:0.095, tailFx:0.03,
-       trunkFy:0.63, tailFy:0}, head:'slim', grille:'slat', tail:'rect', trim:'chrome'},
-  { id:'pars', name:'پژو پارس', full:'پژو پارس ELX', cost:4900, L:4.50, H:1.42, wheelR:0.30,
-    axleF:0.795, axleR:0.20, power:1.22, mass:1140,
-    p:{style:'notch', frontIn:0.03, noseFy:0.31, hoodFy:0.49, hoodFx:0.745, cowlRise:0.05,
-       roofA:0.63, roofB:0.205, roofFy:0.975, beltFy:0.56, rgFx:0.10, tailFx:0.028,
-       trunkFy:0.635, tailFy:0}, head:'slim', grille:'chrome', tail:'rect', trim:'chrome'},
-  { id:'dena', name:'دنا پلاس', full:'دنا پلاس توربو', cost:6400, L:4.60, H:1.43, wheelR:0.305,
-    axleF:0.795, axleR:0.20, power:1.30, mass:1180,
-    p:{style:'notch', frontIn:0.028, noseFy:0.30, hoodFy:0.50, hoodFx:0.75, cowlRise:0.055,
-       roofA:0.635, roofB:0.185, roofFy:0.975, beltFy:0.575, rgFx:0.085, tailFx:0.026,
-       trunkFy:0.665, tailFy:0}, head:'slim', grille:'mesh', tail:'diag', trim:'chrome'},
-  { id:'shahin', name:'شاهین', full:'سایپا شاهین', cost:8200, L:4.56, H:1.46, wheelR:0.31,
-    axleF:0.795, axleR:0.20, power:1.34, mass:1200,
-    p:{style:'notch', frontIn:0.03, noseFy:0.29, hoodFy:0.48, hoodFx:0.765, cowlRise:0.055,
-       roofA:0.645, roofB:0.175, roofFy:0.98, beltFy:0.575, rgFx:0.08, tailFx:0.024,
-       trunkFy:0.68, tailFy:0}, head:'slim', grille:'mesh', tail:'diag', trim:'chrome'},
+  /* ── پراید: سه‌جلد خشک، سپر مشکی، چراغ عقب عمودی ── */
+  { id:'pride', name:'پراید', full:'سایپا پراید ۱۳۱', brand:'سایپا', cost:0,
+    L:3.94, H:1.44, wheelR:0.280, axleF:0.781, axleR:0.200,
+    power:1.00, mass:920, topSpeed:42, accel:2.30,
+    p:{ frontIn:0.020, bumpTop:0.390, noseY:0.545, hoodX:0.945, hoodY:0.580,
+        cowlX:0.700, cowlY:0.645, wsTopX:0.600, roofY:0.990, roofBX:0.255,
+        hatch:false, rgX:0.155, beltY:0.655, deckX:0.040, deckY:0.660,
+        tailTopX:0.012, tailTopY:0.630, tailX:0.006 },
+    det:{ bumper:'#1d2129', molding:'thick', head:'rect', tail:'vertical', chrome:false,
+          crease:0.480, arch:'flush', grille:'slat', badge:'#c9303a', roofAnt:'front' } },
+
+  /* ── تیبا: سه‌جلد جمع‌وجور، دماغهٔ گرد ── */
+  { id:'tiba', name:'تیبا', full:'سایپا تیبا', brand:'سایپا', cost:900,
+    L:4.14, H:1.49, wheelR:0.290, axleF:0.775, axleR:0.202,
+    power:1.04, mass:960, topSpeed:44, accel:2.45,
+    p:{ frontIn:0.030, bumpTop:0.385, noseY:0.540, hoodX:0.930, hoodY:0.575,
+        cowlX:0.700, cowlY:0.650, wsTopX:0.585, roofY:0.985, roofBX:0.262,
+        hatch:false, rgX:0.140, beltY:0.650, deckX:0.034, deckY:0.665,
+        tailTopX:0.010, tailTopY:0.640, tailX:0.005 },
+    det:{ bumper:'body', molding:'thin', head:'swept', tail:'vertical', chrome:false,
+          crease:0.485, arch:'flare', grille:'hexsmall', badge:'#c9303a', roofAnt:'front' } },
+
+  /* ── سایپا ۱۱۱: مینی هاچبک بلند ── */
+  { id:'saipa111', name:'سایپا ۱۱۱', full:'سایپا ۱۱۱', brand:'سایپا', cost:1500,
+    L:3.56, H:1.47, wheelR:0.275, axleF:0.780, axleR:0.190,
+    power:1.02, mass:880, topSpeed:40, accel:2.35,
+    p:{ frontIn:0.030, bumpTop:0.390, noseY:0.545, hoodX:0.910, hoodY:0.580,
+        cowlX:0.700, cowlY:0.660, wsTopX:0.590, roofY:0.985, roofBX:0.230,
+        hatch:true, hatchX:0.100, hatchY:0.670, beltY:0.655,
+        tailTopX:0.030, tailTopY:0.645, tailX:0.018 },
+    det:{ bumper:'body', molding:'thin', head:'swept', tail:'angular', chrome:false,
+          crease:0.500, arch:'flare', grille:'hexsmall', badge:'#c9303a', roofAnt:'rear' } },
+
+  /* ── ۲۰۶: هاچبک گرد، چراغ عقب قرمز پیچیده روی گلگیر ── */
+  { id:'p206', name:'پژو ۲۰۶', full:'پژو ۲۰۶ تیپ ۵', brand:'پژو', cost:2400,
+    L:3.83, H:1.43, wheelR:0.290, axleF:0.800, axleR:0.185,
+    power:1.10, mass:1000, topSpeed:46, accel:2.55,
+    p:{ frontIn:0.045, bumpTop:0.335, noseY:0.490, hoodX:0.925, hoodY:0.525,
+        cowlX:0.755, cowlY:0.610, wsTopX:0.615, roofY:0.985, roofBX:0.250,
+        hatch:true, hatchX:0.085, hatchY:0.655, beltY:0.620,
+        tailTopX:0.028, tailTopY:0.600, tailX:0.016 },
+    det:{ bumper:'body', molding:'thin', head:'almond', tail:'wrap', chrome:false,
+          crease:0.505, arch:'flare', grille:'slat', badge:'#c8cdd6', roofAnt:'rear' } },
+
+  /* ── رانا پلاس (ایران‌خودرو): سدان بلند روی پلتفرم تندر ۹۰ ── */
+  { id:'rana', name:'رانا', full:'ایران‌خودرو رانا پلاس', brand:'ایران‌خودرو', cost:2900,
+    L:4.29, H:1.52, wheelR:0.300, axleF:0.790, axleR:0.190,
+    power:1.12, mass:1060, topSpeed:46, accel:2.60,
+    p:{ frontIn:0.030, bumpTop:0.370, noseY:0.525, hoodX:0.925, hoodY:0.560,
+        cowlX:0.735, cowlY:0.640, wsTopX:0.600, roofY:0.980, roofBX:0.205,
+        hatch:false, rgX:0.098, beltY:0.655, deckX:0.028, deckY:0.672,
+        tailTopX:0.010, tailTopY:0.645, tailX:0.005 },
+    det:{ bumper:'body', molding:'none', head:'big', tail:'angular', chrome:true,
+          crease:0.520, arch:'flare', grille:'hex', badge:'#9aa6b8', roofAnt:'rear' } },
+
+  /* ── ۲۰۷ صندوق‌دار ── */
+  { id:'p207', name:'پژو ۲۰۷', full:'پژو ۲۰۷ صندوق‌دار', brand:'پژو', cost:3600,
+    L:4.28, H:1.47, wheelR:0.295, axleF:0.795, axleR:0.188,
+    power:1.15, mass:1050, topSpeed:48, accel:2.75,
+    p:{ frontIn:0.045, bumpTop:0.355, noseY:0.510, hoodX:0.915, hoodY:0.545,
+        cowlX:0.745, cowlY:0.625, wsTopX:0.610, roofY:0.980, roofBX:0.232,
+        hatch:false, rgX:0.118, beltY:0.635, deckX:0.030, deckY:0.655,
+        tailTopX:0.012, tailTopY:0.630, tailX:0.006 },
+    det:{ bumper:'body', molding:'thin', head:'wedge', tail:'wrap', chrome:false,
+          crease:0.510, arch:'flare', grille:'mesh', badge:'#c8cdd6', roofAnt:'rear' } },
+
+  /* ── سمند: سه‌جلد ایستاده، ستون C ضخیم ── */
+  { id:'samand', name:'سمند', full:'سمنـد ال‌ایکس', brand:'ایران‌خودرو', cost:4100,
+    L:4.50, H:1.42, wheelR:0.300, axleF:0.790, axleR:0.185,
+    power:1.18, mass:1120, topSpeed:47, accel:2.65,
+    p:{ frontIn:0.030, bumpTop:0.340, noseY:0.495, hoodX:0.920, hoodY:0.530,
+        cowlX:0.740, cowlY:0.615, wsTopX:0.615, roofY:0.975, roofBX:0.210,
+        hatch:false, rgX:0.105, beltY:0.630, deckX:0.028, deckY:0.660,
+        tailTopX:0.010, tailTopY:0.628, tailX:0.005 },
+    det:{ bumper:'body', molding:'thick', head:'wedge', tail:'horizontal', chrome:true,
+          crease:0.500, arch:'flush', grille:'slat', badge:'#8fa2bb', roofAnt:'rear' } },
+
+  /* ── پژو پارس (بدنهٔ ۴۰۵): گُوِهٔ کشیده، قوس چرخ عقب پوشیده ── */
+  { id:'pars', name:'پژو پارس', full:'پژو پارس ELX', brand:'پژو', cost:4900,
+    L:4.41, H:1.40, wheelR:0.300, axleF:0.800, axleR:0.182,
+    power:1.22, mass:1140, topSpeed:50, accel:2.85,
+    p:{ frontIn:0.030, bumpTop:0.320, noseY:0.475, hoodX:0.930, hoodY:0.510,
+        cowlX:0.750, cowlY:0.600, wsTopX:0.620, roofY:0.970, roofBX:0.205,
+        hatch:false, rgX:0.100, beltY:0.620, deckX:0.025, deckY:0.645,
+        tailTopX:0.008, tailTopY:0.615, tailX:0.004 },
+    det:{ bumper:'#282c33', molding:'thick', head:'wedge', tail:'horizontal', chrome:true,
+          crease:0.490, arch:'covered', grille:'chrome', badge:'#c8cdd6', roofAnt:'rear' } },
+
+  /* ── دنا پلاس: سه‌جلد مدرن، جلوپنجرهٔ شش‌گوش مشکی ── */
+  { id:'dena', name:'دنا پلاس', full:'دنا پلاس توربو', brand:'ایران‌خودرو', cost:6400,
+    L:4.55, H:1.47, wheelR:0.305, axleF:0.790, axleR:0.182,
+    power:1.30, mass:1180, topSpeed:52, accel:3.00,
+    p:{ frontIn:0.028, bumpTop:0.350, noseY:0.505, hoodX:0.920, hoodY:0.540,
+        cowlX:0.750, cowlY:0.620, wsTopX:0.615, roofY:0.975, roofBX:0.190,
+        hatch:false, rgX:0.092, beltY:0.645, deckX:0.024, deckY:0.665,
+        tailTopX:0.008, tailTopY:0.635, tailX:0.004 },
+    det:{ bumper:'body', molding:'none', head:'big', tail:'angular', chrome:true,
+          crease:0.515, arch:'flare', grille:'hex', badge:'#9aa6b8', roofAnt:'rear' } },
+
+  /* ── شاهین: کابین جلو-آمده، خط شانهٔ تیز ── */
+  { id:'shahin', name:'شاهین', full:'سایپا شاهین', brand:'سایپا', cost:8200,
+    L:4.44, H:1.48, wheelR:0.310, axleF:0.795, axleR:0.180,
+    power:1.34, mass:1200, topSpeed:54, accel:3.10,
+    p:{ frontIn:0.030, bumpTop:0.355, noseY:0.510, hoodX:0.930, hoodY:0.545,
+        cowlX:0.760, cowlY:0.625, wsTopX:0.620, roofY:0.975, roofBX:0.175,
+        hatch:false, rgX:0.082, beltY:0.650, deckX:0.022, deckY:0.670,
+        tailTopX:0.006, tailTopY:0.640, tailX:0.003 },
+    det:{ bumper:'body', molding:'none', head:'big', tail:'angular', chrome:true,
+          crease:0.530, arch:'flare', grille:'hex', badge:'#c8cdd6', roofAnt:'rear' } },
 ];
 CAR_DEFS.forEach(c=>{ c.prof = buildProfile(c.p); });
 const carOf = id => CAR_DEFS.find(c=>c.id===id) || CAR_DEFS[0];
 
-/* ---------- مسیر گرد ---------- */
+/* ---------- مسیر نرم (Catmull-Rom → Bézier) ---------- */
+function smoothPath(ctx, pts, closed, tension){
+  const t = tension===undefined?0.5:tension, n=pts.length;
+  const P = i => pts[closed ? (i+n)%n : Math.max(0,Math.min(n-1,i))];
+  ctx.beginPath(); ctx.moveTo(P(0)[0],P(0)[1]);
+  const last = closed? n : n-1;
+  for(let i=0;i<last;i++){
+    const p0=P(i-1),p1=P(i),p2=P(i+1),p3=P(i+2);
+    const c1x=p1[0]+(p2[0]-p0[0])*t/3, c1y=p1[1]+(p2[1]-p0[1])*t/3;
+    const c2x=p2[0]-(p3[0]-p1[0])*t/3, c2y=p2[1]-(p3[1]-p1[1])*t/3;
+    ctx.bezierCurveTo(c1x,c1y,c2x,c2y,p2[0],p2[1]);
+  }
+  if(closed) ctx.closePath();
+}
+
+/* ---------- مسیر بدنه (دقیق، خط‌محور) ---------- */
+function bodyPath(ctx, p, X, Y){
+  const hat = !!p.hatch;
+  ctx.beginPath();
+  ctx.moveTo(X(0.988), Y(0.150));
+  ctx.lineTo(X(0.996), Y(p.bumpTop));
+  ctx.quadraticCurveTo(X(0.998), Y((p.bumpTop+p.noseY)/2), X(0.976), Y(p.noseY));
+  ctx.bezierCurveTo(X(0.955), Y(p.hoodY*0.99), X(p.hoodX+0.035), Y(p.hoodY-0.008),
+                    X(p.hoodX), Y(p.hoodY));
+  ctx.bezierCurveTo(X(p.hoodX-0.10), Y(p.hoodY+0.055), X(p.cowlX+0.045), Y(p.cowlY+0.020),
+                    X(p.cowlX), Y(p.cowlY));
+  ctx.bezierCurveTo(X(p.cowlX-0.055), Y(p.cowlY+0.170), X(p.wsTopX+0.075), Y(p.roofY-0.115),
+                    X(p.wsTopX), Y(p.roofY));
+  ctx.bezierCurveTo(X(p.wsTopX-0.030), Y(p.roofY+0.006), X(p.roofBX+0.045), Y(p.roofY+0.006),
+                    X(p.roofBX), Y(p.roofY));
+  if(hat){
+    ctx.bezierCurveTo(X(p.roofBX-0.040), Y(p.roofY-0.115), X(p.hatchX+0.072), Y(p.hatchY+0.185),
+                      X(p.hatchX), Y(p.hatchY));
+    ctx.lineTo(X(p.tailTopX), Y(p.tailTopY));
+  }else{
+    ctx.bezierCurveTo(X(p.roofBX-0.030), Y(p.roofY-0.105), X(p.rgX+0.058), Y(p.beltY+0.135),
+                      X(p.rgX), Y(p.beltY+0.038));
+    ctx.bezierCurveTo(X(p.rgX-0.030), Y(p.beltY+0.010), X(p.deckX+0.050), Y(p.deckY-0.020),
+                      X(p.deckX), Y(p.deckY));
+    ctx.lineTo(X(p.tailTopX), Y(p.tailTopY));
+  }
+  ctx.quadraticCurveTo(X(p.tailX-0.004), Y((p.tailTopY+0.20)/2), X(p.tailX+0.006), Y(0.205));
+  ctx.lineTo(X(0.014), Y(0.150));
+  ctx.closePath();
+}
+
+/* ---------- خودرو (نمای پهلو، روبه‌راست) ---------- */
+function drawCar(ctx, model, o){
+  const s = o.s, L = model.L, H = model.H, p = model.p, d = model.det;
+  const paint = o.paint || '#eef2f7';
+  const dark  = shade(paint,-0.28), deep = shade(paint,-0.52), lite = shade(paint,0.16);
+  ctx.save();
+  ctx.translate(o.x, o.y);
+  ctx.rotate(-(o.angle||0));
+  ctx.scale(s, s);
+
+  /* سایهٔ زیر خودرو */
+  const sh = ctx.createRadialGradient(0,0,0.05,0,0,L*0.58);
+  sh.addColorStop(0,'rgba(0,0,0,.62)'); sh.addColorStop(0.5,'rgba(0,0,0,.30)'); sh.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.save(); ctx.scale(1,0.24); ctx.beginPath(); ctx.arc(0,0,L*0.60,0,Math.PI*2); ctx.fillStyle=sh; ctx.fill(); ctx.restore();
+
+  const X = f => (f-0.5)*L, Y = f => -f*H;
+  const beltY = p.beltY, roofY = p.roofY;
+  const rt = roofY-0.055, bl = beltY+0.020;
+
+  /* ── بدنه */
+  bodyPath(ctx, p, X, Y);
+  const bg = ctx.createLinearGradient(0,-H*0.06,0,-H);
+  bg.addColorStop(0.00, deep);
+  bg.addColorStop(0.13, dark);
+  bg.addColorStop(0.30, paint);
+  bg.addColorStop(0.52, mixHex(paint,'#ffffff',0.13));
+  bg.addColorStop(0.76, lite);
+  bg.addColorStop(1.00, mixHex(paint,'#ffffff',0.46));
+  ctx.fillStyle = bg; ctx.fill();
+  ctx.lineWidth = H*0.014; ctx.strokeStyle='rgba(3,6,11,.46)'; ctx.stroke();
+
+  /* همهٔ جزئیات داخل خط بدنه کلیپ می‌شوند */
+  ctx.save();
+  bodyPath(ctx, p, X, Y); ctx.clip();
+
+  /* تیرگی پایین بدنه + بازتاب آسمان روی سقف/کاپوت */
+  const lowg = ctx.createLinearGradient(0,-H*0.40,0,-H*0.12);
+  lowg.addColorStop(0,'rgba(0,0,0,0)'); lowg.addColorStop(1,'rgba(0,0,0,.36)');
+  ctx.fillStyle=lowg; ctx.fillRect(-L,-H*0.55,L*2,H*0.55);
+  const skyg = ctx.createLinearGradient(0,-H,0,-H*(beltY+0.05));
+  skyg.addColorStop(0,'rgba(168,205,255,.30)'); skyg.addColorStop(1,'rgba(168,205,255,0)');
+  ctx.fillStyle=skyg; ctx.fillRect(-L,-H,L*2,H*0.55);
+
+  /* خط شانه */
+  const cy = d.crease;
+  ctx.fillStyle='rgba(255,255,255,.12)'; ctx.fillRect(-L, Y(cy+0.012), L*2, H*0.014);
+  ctx.fillStyle='rgba(0,0,0,.11)';        ctx.fillRect(-L, Y(cy-0.008), L*2, H*0.010);
+
+  /* قوس چرخ‌ها */
+  const wy = Y(model.wheelR/H);
+  [model.axleF, model.axleR].forEach(fx=>{
+    const r = model.wheelR*1.015;
+    const ag = ctx.createRadialGradient(X(fx), wy-r*0.3, r*0.3, X(fx), wy, r);
+    ag.addColorStop(0,'rgba(0,0,0,.68)'); ag.addColorStop(1,'rgba(0,0,0,.06)');
+    ctx.beginPath(); ctx.arc(X(fx), wy, r, Math.PI, Math.PI*2); ctx.lineTo(X(fx)+r, 0);
+    ctx.lineTo(X(fx)-r, 0); ctx.closePath(); ctx.fillStyle=ag; ctx.fill();
+    ctx.beginPath(); ctx.arc(X(fx), wy, r, Math.PI*1.02, Math.PI*1.98);
+    ctx.strokeStyle='rgba(255,255,255,.22)'; ctx.lineWidth=H*0.012; ctx.stroke();
+  });
+
+  /* ── شیشه‌ها (DLO) */
+  let dlo;
+  if(p.hatch){
+    dlo = [[p.wsTopX-0.026, rt],[p.roofBX+0.026, rt],
+           [p.hatchX+0.070, p.hatchY+0.052],[p.hatchX+0.050, bl],
+           [p.cowlX-0.030, bl],[p.wsTopX-0.056, rt-0.008]];
+  }else{
+    dlo = [[p.wsTopX-0.026, rt],[p.roofBX+0.026, rt],
+           [p.rgX+0.048, bl],[p.cowlX-0.030, bl],[p.wsTopX-0.056, rt-0.008]];
+  }
+  smoothPath(ctx, dlo.map(([fx,fy])=>[X(fx),Y(fy)]), true, 0.34);
+  const gg = ctx.createLinearGradient(0,Y(roofY),0,Y(beltY));
+  gg.addColorStop(0,'#3a5172'); gg.addColorStop(0.36,'#1c2841'); gg.addColorStop(1,'#0a121d');
+  ctx.fillStyle = gg; ctx.fill();
+  ctx.save(); ctx.clip();
+  [[0.30,0.080,0.13],[0.49,0.055,0.10],[0.66,0.032,0.07]].forEach(([fx,w,a])=>{
+    ctx.beginPath();
+    ctx.moveTo(X(fx),Y(roofY)); ctx.lineTo(X(fx+w),Y(roofY));
+    ctx.lineTo(X(fx+w*2.1),Y(beltY)); ctx.lineTo(X(fx+w*1.1),Y(beltY));
+    ctx.closePath(); ctx.fillStyle=`rgba(190,222,255,${a})`; ctx.fill();
+  });
+  const topg=ctx.createLinearGradient(0,Y(roofY),0,Y(roofY-0.12));
+  topg.addColorStop(0,'rgba(0,0,0,.48)'); topg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=topg; ctx.fillRect(-L,Y(roofY+0.01),L*2,H*0.16);
+  ctx.restore();
+  ctx.lineWidth = H*0.015;
+  ctx.strokeStyle = d.chrome ? '#c9d4e4' : 'rgba(5,9,16,.60)';
+  ctx.stroke();
+
+  /* ستون‌ها */
+  const pillar = (fx, w, lean) => {
+    ctx.beginPath();
+    ctx.moveTo(X(fx), Y(bl+0.002));
+    ctx.lineTo(X(fx-lean), Y(rt-0.002));
+    ctx.lineTo(X(fx-lean-w), Y(rt-0.002));
+    ctx.lineTo(X(fx-w), Y(bl+0.002));
+    ctx.closePath();
+    const pg=ctx.createLinearGradient(X(fx),0,X(fx-w),0);
+    pg.addColorStop(0, shade(paint,-0.04)); pg.addColorStop(1, shade(paint,-0.20));
+    ctx.fillStyle = pg; ctx.fill();
+  };
+  pillar(0.470, 0.019, 0.014);
+  if(p.hatch) pillar(p.hatchX+0.085, 0.020, 0.010);
+
+  /* ── خطوط درها + نوار محافظ + دستگیره */
+  ctx.strokeStyle='rgba(6,10,18,.40)'; ctx.lineWidth=H*0.009;
+  (p.hatch ? [0.298, 0.560] : [0.286, 0.560]).forEach(fx=>{
+    ctx.beginPath(); ctx.moveTo(X(fx),Y(bl-0.006)); ctx.lineTo(X(fx),Y(0.175)); ctx.stroke();
+  });
+  if(d.molding!=='none'){
+    const th = d.molding==='thick'? 0.042 : 0.026, my0 = 0.400;
+    ctx.fillStyle = '#1a1f27'; ctx.globalAlpha = d.molding==='thick'? 0.90 : 0.70;
+    roundPoly(ctx, [[X(0.075),Y(my0+th)],[X(0.812),Y(my0+th*0.9)],
+                    [X(0.812),Y(my0)],[X(0.075),Y(my0-th*0.10)]], H*0.008);
+    ctx.fill(); ctx.globalAlpha=1;
+  }
+  [[0.345,0.470],[0.608,0.470]].forEach(([fx,fy])=>{
+    ctx.fillStyle = d.chrome ? '#dbe3ef' : '#222832';
+    roundPoly(ctx,[[X(fx)-H*0.050,Y(fy+0.034)],[X(fx)+H*0.050,Y(fy+0.034)],
+                   [X(fx)+H*0.045,Y(fy)],[X(fx)-H*0.045,Y(fy)]],H*0.010);
+    ctx.fill();
+  });
+
+  /* ── آینه بغل */
+  const mx = X(p.cowlX-0.020), my = Y(beltY+0.042);
+  ctx.fillStyle = shade(paint,-0.18);
+  ctx.beginPath();
+  ctx.moveTo(mx, my+H*0.030);
+  ctx.quadraticCurveTo(mx-H*0.026, my-H*0.016, mx+H*0.022, my-H*0.020);
+  ctx.quadraticCurveTo(mx+H*0.050, my-H*0.010, mx+H*0.042, my+H*0.016);
+  ctx.quadraticCurveTo(mx+H*0.022, my+H*0.034, mx, my+H*0.030);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.42)'; ctx.lineWidth=H*0.006; ctx.stroke();
+
+  /* ── درپوش باک */
+  ctx.beginPath(); ctx.arc(X(p.rgX+0.040), Y(beltY-0.090), H*0.038, 0, Math.PI*2);
+  ctx.strokeStyle='rgba(0,0,0,.24)'; ctx.lineWidth=H*0.008; ctx.stroke();
+
+  /* ── سپرها */
+  const bcol = d.bumper==='body' ? shade(paint,-0.32) : d.bumper;
+  roundPoly(ctx,[[X(1.02),Y(p.noseY+0.010)],[X(0.946),Y(0.150)],
+                 [X(0.946),Y(p.bumpTop+0.010)],[X(1.02),Y(p.bumpTop+0.055)]],H*0.035);
+  ctx.fillStyle=bcol; ctx.fill();
+  roundPoly(ctx,[[X(-0.02),Y(0.150)],[X(0.070),Y(0.150)],
+                 [X(0.070),Y(0.372)],[X(-0.02),Y(0.368)]],H*0.035);
+  ctx.fillStyle=bcol; ctx.fill();
+
+  /* ── چراغ جلو (روی وجه جلویی) ── */
+  const hlY = Y(p.bumpTop+0.06);
+  const hy0 = p.bumpTop+0.020, hy1 = p.noseY+0.022, hx0 = 0.880, hx1 = 1.008;
+  ctx.save();
+  if(d.head==='rect'){
+    roundPoly(ctx,[[X(hx1),Y(hy1)],[X(hx0+0.030),Y(hy1-0.010)],
+      [X(hx0+0.032),Y(hy0+0.020)],[X(hx1),Y(hy0+0.045)]],H*0.012);
+  }else if(d.head==='almond'){
+    smoothPath(ctx,[[X(hx1),Y(hy0+0.060)],[X(hx1-0.020),Y(hy1)],
+      [X(hx0+0.030),Y(hy1-0.020)],[X(hx0+0.026),Y(hy0+0.030)],[X(hx1-0.060),Y(hy0)]],true,0.62);
+  }else if(d.head==='big'){
+    smoothPath(ctx,[[X(hx1),Y(hy0+0.070)],[X(hx1-0.016),Y(hy1)],
+      [X(hx0+0.020),Y(hy1-0.030)],[X(hx0+0.024),Y(hy0+0.020)],[X(hx1-0.070),Y(hy0-0.010)]],true,0.60);
+  }else{
+    roundPoly(ctx,[[X(hx1),Y(hy1-0.004)],[X(hx0+0.008),Y(hy1-0.055)],
+      [X(hx0+0.014),Y(hy0+0.010)],[X(hx1),Y(hy0+0.040)]],H*0.014);
+  }
+  const lg = ctx.createLinearGradient(X(hx0),0,X(hx1),0);
+  lg.addColorStop(0,'#dfe8f0'); lg.addColorStop(0.45,'#c3d1e0'); lg.addColorStop(1,'#fbfeff');
+  ctx.fillStyle = o.headOn? '#fff8e0' : lg; ctx.fill();
+  ctx.strokeStyle='rgba(10,16,24,.55)'; ctx.lineWidth=H*0.009; ctx.stroke();
+  /* راهنمای نارنجی روی گوشهٔ چراغ */
+  ctx.fillStyle = o.headOn? '#ffb547' : '#d18a22';
+  roundPoly(ctx,[[X(hx1),Y(hy0+0.115)],[X(hx1-0.038),Y(hy0+0.095)],
+                 [X(hx1-0.036),Y(hy0+0.030)],[X(hx1),Y(hy0+0.045)]],H*0.008);
+  ctx.fill();
+  ctx.restore();
+
+  /* جلوپنجره: لبهٔ باریک دماغه + نشان */
+  ctx.fillStyle='#12161d';
+  roundPoly(ctx,[[X(1.02),Y(p.bumpTop+0.170)],[X(0.975),Y(p.bumpTop+0.160)],
+                 [X(0.975),Y(p.bumpTop+0.030)],[X(1.02),Y(p.bumpTop+0.045)]],H*0.008);
+  ctx.fill();
+  ctx.fillStyle = d.badge;
+  ctx.beginPath(); ctx.arc(X(0.988), Y(p.bumpTop+0.098), H*0.017, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.45)'; ctx.lineWidth=H*0.005; ctx.stroke();
+
+  /* ── چراغ عقب */
+  const on = !!o.brake;
+  const tl = on? '#ff4444' : (o.lightsOn? '#a8202a' : '#75181f');
+  ctx.save();
+  if(d.tail==='vertical'){
+    roundPoly(ctx,[[X(-0.015),Y(p.tailTopY-0.005)],[X(0.078),Y(p.tailTopY-0.012)],
+      [X(0.074),Y(p.tailTopY-0.265)],[X(-0.015),Y(p.tailTopY-0.250)]],H*0.012);
+    ctx.fillStyle=tl; ctx.fill(); ctx.strokeStyle='rgba(0,0,0,.45)'; ctx.lineWidth=H*0.007; ctx.stroke();
+    ctx.fillStyle = on? '#ffd6a8':'#bb7a22';
+    roundPoly(ctx,[[X(-0.010),Y(p.tailTopY-0.030)],[X(0.070),Y(p.tailTopY-0.038)],
+                   [X(0.068),Y(p.tailTopY-0.100)],[X(-0.010),Y(p.tailTopY-0.092)]],H*0.006);
+    ctx.fill();
+  }else if(d.tail==='wrap'){
+    smoothPath(ctx,[[X(-0.01),Y(p.tailTopY-0.010)],[X(0.085),Y(p.tailTopY+0.030)],
+      [X(0.112),Y(beltY-0.075)],[X(0.035),Y(beltY-0.110)],[X(-0.01),Y(beltY-0.030)]],true,0.55);
+    ctx.fillStyle=tl; ctx.fill(); ctx.strokeStyle='rgba(0,0,0,.42)'; ctx.lineWidth=H*0.007; ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.16)';
+    ctx.beginPath(); ctx.ellipse(X(0.062),Y(p.tailTopY-0.045),H*0.024,H*0.044,0.5,0,Math.PI*2); ctx.fill();
+  }else if(d.tail==='angular'){
+    smoothPath(ctx,[[X(-0.01),Y(p.tailTopY+0.005)],[X(0.088),Y(p.tailTopY-0.010)],
+      [X(0.082),Y(p.tailTopY-0.115)],[X(-0.01),Y(p.tailTopY-0.130)]],true,0.4);
+    ctx.fillStyle=tl; ctx.fill(); ctx.strokeStyle='rgba(0,0,0,.42)'; ctx.lineWidth=H*0.007; ctx.stroke();
+  }else{
+    roundPoly(ctx,[[X(-0.01),Y(p.tailTopY-0.010)],[X(0.108),Y(p.tailTopY-0.040)],
+      [X(0.104),Y(p.tailTopY-0.190)],[X(-0.01),Y(p.tailTopY-0.165)]],H*0.010);
+    ctx.fillStyle=tl; ctx.fill(); ctx.strokeStyle='rgba(0,0,0,.42)'; ctx.lineWidth=H*0.007; ctx.stroke();
+  }
+  ctx.restore();
+
+  /* ── پلاک ایرانی */
+  ctx.fillStyle='#eef3fa';
+  roundPoly(ctx,[[X(0.004),Y(0.335)],[X(0.070),Y(0.335)],[X(0.070),Y(0.278)],[X(0.004),Y(0.278)]],H*0.007);
+  ctx.fill();
+  ctx.fillStyle='#1b3f8f'; ctx.fillRect(X(0.004),Y(0.335),H*0.016,H*0.057);
+  ctx.fillStyle='#131a26'; ctx.font=`700 ${H*0.026}px Vazirmatn,Tahoma,sans-serif`;
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('۴۲ ب ۳۸۹', X(0.040), Y(0.306));
+
+  /* ── جلوپنجره و نشان */
+  if(d.grille==='hex' || d.grille==='hexsmall'){
+    roundPoly(ctx,[[X(1.02),Y(p.hoodY*0.60)],[X(0.898),Y(p.hoodY*0.56)],
+      [X(0.898),Y(p.hoodY*0.34)],[X(1.02),Y(p.hoodY*0.38)]],H*0.016);
+    ctx.fillStyle='#11151b'; ctx.fill();
+    ctx.strokeStyle='rgba(205,215,230,.45)'; ctx.lineWidth=H*0.006; ctx.stroke();
+  }else if(d.grille==='chrome'){
+    roundPoly(ctx,[[X(1.02),Y(p.hoodY*0.58)],[X(0.900),Y(p.hoodY*0.54)],
+      [X(0.900),Y(p.hoodY*0.46)],[X(1.02),Y(p.hoodY*0.50)]],H*0.008);
+    ctx.fillStyle='#c6d1de'; ctx.fill();
+  }else{
+    roundPoly(ctx,[[X(1.02),Y(p.hoodY*0.56)],[X(0.904),Y(p.hoodY*0.52)],
+      [X(0.904),Y(p.hoodY*0.36)],[X(1.02),Y(p.hoodY*0.40)]],H*0.010);
+    ctx.fillStyle='#12161d'; ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.18)'; ctx.lineWidth=H*0.004;
+    [0.40,0.44,0.48].forEach(k=>{ ctx.beginPath(); ctx.moveTo(X(0.907),Y(p.hoodY*k)); ctx.lineTo(X(1.0),Y(p.hoodY*k+0.008)); ctx.stroke(); });
+  }
+  ctx.fillStyle = d.badge;
+  ctx.beginPath(); ctx.arc(X(0.945), Y(p.hoodY*0.465), H*0.019, 0, Math.PI*2); ctx.fill();
+
+  /* ── برف‌پاک‌کن و آنتن */
+  ctx.strokeStyle='rgba(10,14,20,.48)'; ctx.lineWidth=H*0.011;
+  ctx.beginPath(); ctx.moveTo(X(p.cowlX-0.03),Y(p.cowlY+0.012)); ctx.lineTo(X(p.cowlX+0.08),Y(p.cowlY+0.040)); ctx.stroke();
+  if(d.roofAnt==='rear'){
+    ctx.strokeStyle='rgba(15,20,28,.60)'; ctx.lineWidth=H*0.007;
+    ctx.beginPath(); ctx.moveTo(X(p.roofBX+0.03),Y(roofY-0.004)); ctx.lineTo(X(p.roofBX+0.06),Y(roofY-0.24)); ctx.stroke();
+  }
+
+  ctx.restore(); /* پایان کلیپ بدنه */
+
+  /* درخشش چراغ‌ها (بیرون از کلیپ) */
+  if(o.headOn){
+    ctx.save(); ctx.globalCompositeOperation='lighter';
+    const gl=ctx.createRadialGradient(X(1.05),hlY,0,X(1.05),hlY,H*0.55);
+    gl.addColorStop(0,'rgba(255,246,205,.55)'); gl.addColorStop(1,'rgba(255,246,205,0)');
+    ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(X(1.05),hlY,H*0.55,0,Math.PI*2); ctx.fill(); ctx.restore();
+  }
+  if(on){
+    ctx.save(); ctx.globalCompositeOperation='lighter';
+    const ty=Y(p.tailTopY*0.72);
+    const gl=ctx.createRadialGradient(X(-0.04),ty,0,X(-0.04),ty,H*0.50);
+    gl.addColorStop(0,'rgba(255,64,64,.55)'); gl.addColorStop(1,'rgba(255,64,64,0)');
+    ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(X(-0.04),ty,H*0.50,0,Math.PI*2); ctx.fill(); ctx.restore();
+  }
+
+  /* ── چرخ‌ها */
+  const wheelY = -model.wheelR;
+  drawWheel(ctx, X(model.axleR), wheelY, model.wheelR, o.spin||0, o.rim||'steel', o.hub||'simple');
+  drawWheel(ctx, X(model.axleF), wheelY, model.wheelR, o.spin||0, o.rim||'steel', o.hub||'simple');
+
+  ctx.restore();
+}
 function roundPoly(ctx, pts, r){
   const n = pts.length;
   const P = i => pts[(i+n)%n];
@@ -867,176 +1267,6 @@ function drawWheel(ctx, cx, cy, r, spin, rimId, hubId, opts){
 
 /* ---------- خودرو ----------
  o: {x,y,s(px per meter),angle, paint, rim, hub, spin, brake, headOn, dent} */
-function drawCar(ctx, model, o){
-  const s = o.s, L = model.L, H = model.H, p = model.p;
-  const paint = o.paint || '#eef2f7';
-  const dark  = shade(paint,-0.42), deep = shade(paint,-0.62), lite = shade(paint, 0.30);
-  ctx.save();
-  ctx.translate(o.x, o.y);
-  ctx.rotate(-(o.angle||0));
-  ctx.scale(s, s);
-
-  // سایه زیر ماشین
-  const shg = ctx.createRadialGradient(0,0,0.1,0,0,L*0.62);
-  shg.addColorStop(0,'rgba(0,0,0,.55)'); shg.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.save(); ctx.scale(1,0.30); ctx.beginPath(); ctx.arc(0,0,L*0.62,0,Math.PI*2);
-  ctx.fillStyle=shg; ctx.fill(); ctx.restore();
-
-  const X = f => (f-0.5)*L, Y = f => -f*H;
-  const prof = model.prof;
-
-  /* بدنه */
-  roundPoly(ctx, prof.map(([fx,fy])=>[X(fx),Y(fy)]), H*0.22);
-  const bg = ctx.createLinearGradient(0, 0, 0, -H);
-  bg.addColorStop(0, deep); bg.addColorStop(0.30, dark);
-  bg.addColorStop(0.52, paint); bg.addColorStop(0.82, lite);
-  bg.addColorStop(1, mixHex(paint,'#ffffff',0.55));
-  ctx.fillStyle = bg; ctx.fill();
-  ctx.lineWidth = H*0.022; ctx.strokeStyle = 'rgba(4,8,14,.55)'; ctx.stroke();
-
-  /* سایه/رنگ تیره پایین بدنه */
-  ctx.save(); ctx.clip();
-  const rg = ctx.createLinearGradient(0,-H*0.42,0,-H*0.10);
-  rg.addColorStop(0,'rgba(0,0,0,0)'); rg.addColorStop(1,'rgba(0,0,0,.35)');
-  ctx.fillStyle=rg; ctx.fillRect(-L,-H*0.5,L*2,H*0.6);
-  // خط بدنه
-  ctx.strokeStyle='rgba(255,255,255,.22)'; ctx.lineWidth=H*0.012;
-  ctx.beginPath(); ctx.moveTo(X(0.03), Y(0.50)); ctx.lineTo(X(0.95), Y(0.47)); ctx.stroke();
-  // بازتاب آسمان روی سقف
-  const sg2 = ctx.createLinearGradient(0,-H*1.0,0,-H*0.55);
-  sg2.addColorStop(0,'rgba(190,220,255,.30)'); sg2.addColorStop(1,'rgba(190,220,255,0)');
-  ctx.fillStyle=sg2; ctx.fillRect(-L,-H,L*2,H*0.5);
-  ctx.restore();
-
-  /* شیشه‌ها */
-  let glass;
-  if(p.style==='hatch'){
-    glass = [[p.roofA-0.01,p.roofFy-0.055],[p.roofB+0.02,p.roofFy-0.055],
-             [p.rgFx-0.005,p.beltFy+0.185],[p.tailFx+0.012,p.tailFy+0.035],
-             [p.tailFx+0.02,p.beltFy+0.02],[p.hoodFx-0.015,p.beltFy+0.035]];
-  }else{
-    glass = [[p.roofA-0.01,p.roofFy-0.055],[p.roofB+0.02,p.roofFy-0.055],
-             [p.rgFx-0.005,p.beltFy+0.055],[p.hoodFx-0.015,p.beltFy+0.055]];
-  }
-  roundPoly(ctx, glass.map(([fx,fy])=>[X(fx),Y(fy)]), H*0.10);
-  const gg = ctx.createLinearGradient(0,-H*0.95,0,-H*0.5);
-  gg.addColorStop(0,'#2a3f5e'); gg.addColorStop(0.45,'#16233a'); gg.addColorStop(1,'#0d1626');
-  ctx.fillStyle = gg; ctx.fill();
-  ctx.save(); ctx.clip();
-  // انعکاس شیشه
-  ctx.beginPath(); ctx.moveTo(X(0.28),Y(0.62)); ctx.lineTo(X(0.44),Y(0.99));
-  ctx.lineTo(X(0.56),Y(0.99)); ctx.lineTo(X(0.40),Y(0.62)); ctx.closePath();
-  ctx.fillStyle='rgba(180,215,255,.16)'; ctx.fill();
-  ctx.beginPath(); ctx.moveTo(X(0.36),Y(0.62)); ctx.lineTo(X(0.52),Y(0.99));
-  ctx.lineTo(X(0.58),Y(0.99)); ctx.lineTo(X(0.42),Y(0.62)); ctx.closePath();
-  ctx.fillStyle='rgba(180,215,255,.09)'; ctx.fill();
-  ctx.restore();
-  ctx.lineWidth=H*0.020; ctx.strokeStyle='rgba(6,10,18,.55)'; ctx.stroke();
-
-  /* ستون‌ها (تقسیم شیشه) */
-  const pillars = p.style==='hatch' ? [0.44, 0.28] : [0.455, 0.275];
-  ctx.fillStyle = shade(paint,-0.18);
-  pillars.forEach(fx=>{
-    const w = H*0.045;
-    ctx.save();
-    ctx.beginPath(); ctx.moveTo(X(fx), Y(p.beltFy+0.02));
-    ctx.lineTo(X(fx-0.028), Y(p.roofFy-0.045));
-    ctx.lineTo(X(fx-0.028)+w*0.8, Y(p.roofFy-0.045));
-    ctx.lineTo(X(fx)+w*0.8, Y(p.beltFy+0.02)); ctx.closePath(); ctx.fill();
-    ctx.restore();
-  });
-
-  /* درها */
-  ctx.strokeStyle='rgba(8,12,20,.42)'; ctx.lineWidth=H*0.014;
-  [0.30, 0.545].forEach(fx=>{
-    ctx.beginPath(); ctx.moveTo(X(fx), Y(p.beltFy+0.02)); ctx.lineTo(X(fx), Y(0.19)); ctx.stroke();
-  });
-  // دستگیره‌ها
-  ctx.fillStyle = p.trim==='chrome' ? '#cfd8e6' : '#1b2029';
-  [[0.345,0.605],[0.585,0.60]].forEach(([fx,fy])=>{
-    roundPoly(ctx, [[X(fx)-H*0.055,Y(fy)],[X(fx)+H*0.055,Y(fy)],
-      [X(fx)+H*0.05,Y(fy+H*0.05)],[X(fx)-H*0.05,Y(fy+H*0.05)]], H*0.02);
-    ctx.fill();
-  });
-  // آینه
-  ctx.fillStyle = shade(paint,-0.28);
-  ctx.beginPath();
-  const mx = X(p.hoodFx+0.015), my = Y(p.beltFy+0.14);
-  roundPoly(ctx, [[mx-H*0.04,my-H*0.02],[mx+H*0.05,my-H*0.05],[mx+H*0.055,my+H*0.02],[mx-H*0.03,my+H*0.03]],H*0.02);
-  ctx.fill(); ctx.strokeStyle='rgba(0,0,0,.4)'; ctx.lineWidth=H*0.01; ctx.stroke();
-
-  /* سپر و جلوبندی */
-  const bumpY = Y(0.20);
-  ctx.fillStyle = p.trim==='chrome' ? '#cbd5e3' : shade(paint,-0.34);
-  roundPoly(ctx, [[X(0.998),Y(0.19)],[X(0.955),Y(0.155)],[X(0.955),Y(0.275)],[X(0.998),Y(0.315)]], H*0.03);
-  ctx.fill();
-  roundPoly(ctx, [[X(0.004),Y(0.19)],[X(0.045),Y(0.155)],[X(0.045),Y(0.275)],[X(0.004),Y(0.315)]], H*0.03);
-  ctx.fill();
-
-  /* چراغ جلو */
-  const hlY = Y(p.hoodFy*0.92 + 0.02);
-  if(p.head==='slim'){
-    roundPoly(ctx, [[X(0.985),Y(p.hoodFy*0.86)],[X(0.93),Y(p.hoodFy*0.86)],
-      [X(0.935),Y(p.hoodFy*0.70)],[X(0.988),Y(p.hoodFy*0.74)]], H*0.02);
-  }else if(p.head==='round'){
-    ctx.beginPath(); ctx.ellipse(X(0.955), Y(0.44), L*0.035, H*0.055, 0,0,Math.PI*2);
-  }else{
-    roundPoly(ctx, [[X(0.988),Y(0.50)],[X(0.935),Y(0.495)],[X(0.938),Y(0.38)],[X(0.99),Y(0.40)]], H*0.02);
-  }
-  const lg = ctx.createLinearGradient(X(0.95),0,X(1.0),0);
-  lg.addColorStop(0,'#f7f4e2'); lg.addColorStop(1,'#cfd8e2');
-  ctx.fillStyle = o.headOn ? '#fff8dd' : lg; ctx.fill();
-  ctx.strokeStyle='rgba(0,0,0,.45)'; ctx.lineWidth=H*0.012; ctx.stroke();
-  if(o.headOn){
-    ctx.save(); ctx.globalCompositeOperation='lighter';
-    const gl=ctx.createRadialGradient(X(1.02),hlY,0,X(1.02),hlY,H*0.55);
-    gl.addColorStop(0,'rgba(255,245,200,.55)'); gl.addColorStop(1,'rgba(255,245,200,0)');
-    ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(X(1.02),hlY,H*0.55,0,Math.PI*2); ctx.fill(); ctx.restore();
-  }
-
-  /* چراغ عقب */
-  const tlOn = o.brake;
-  const ty = p.trunkFy? Y(p.trunkFy*0.82) : Y(p.tailFy+0.09);
-  ctx.fillStyle = tlOn ? '#ff3b3b' : '#8e1b1b';
-  roundPoly(ctx, [[X(0.012),Y(p.trunkFy*0.86)],[X(0.055),Y(p.trunkFy*0.86)],
-    [X(0.055),Y(p.trunkFy*0.60)],[X(0.012),Y(p.trunkFy*0.62)]], H*0.02);
-  ctx.fill(); ctx.strokeStyle='rgba(0,0,0,.4)'; ctx.lineWidth=H*0.01; ctx.stroke();
-  if(tlOn){
-    ctx.save(); ctx.globalCompositeOperation='lighter';
-    const gl=ctx.createRadialGradient(X(-0.02),ty,0,X(-0.02),ty,H*0.5);
-    gl.addColorStop(0,'rgba(255,60,60,.5)'); gl.addColorStop(1,'rgba(255,60,60,0)');
-    ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(X(-0.02),ty,H*0.5,0,Math.PI*2); ctx.fill(); ctx.restore();
-  }
-
-  /* پلاک */
-  ctx.fillStyle='#e9eef7';
-  roundPoly(ctx,[[X(0.005),Y(0.30)],[X(0.075),Y(0.30)],[X(0.075),Y(0.245)],[X(0.005),Y(0.245)]],H*0.012);
-  ctx.fill();
-  ctx.fillStyle='#123a8f'; ctx.fillRect(X(0.005),Y(0.30),H*0.022,H*0.055);
-  ctx.fillStyle='#1a2230'; ctx.font=`700 ${H*0.032}px Vazirmatn,Tahoma,sans-serif`;
-  ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillText('۴۲ ب ۳۸۹', X(0.045), Y(0.272));
-
-  /* قوس چرخ‌ها */
-  ctx.strokeStyle='rgba(6,10,16,.45)'; ctx.lineWidth=H*0.028;
-  [model.axleF, model.axleR].forEach(fx=>{
-    ctx.beginPath(); ctx.arc(X(fx), Y(model.wheelR/H), model.wheelR*1.16, Math.PI*1.03, Math.PI*1.97); ctx.stroke();
-  });
-
-  /* چرخ‌ها */
-  const wy = -model.wheelR;
-  drawWheel(ctx, X(model.axleR), wy, model.wheelR, o.spin||0, o.rim||'steel', o.hub||'simple');
-  drawWheel(ctx, X(model.axleF), wy, model.wheelR, o.spin||0, o.rim||'steel', o.hub||'simple');
-
-  /* نشان مدل */
-  ctx.fillStyle='rgba(255,255,255,.55)'; ctx.font=`700 ${H*0.026}px Vazirmatn,Tahoma,sans-serif`;
-  ctx.textAlign='center';
-  ctx.fillText(model.name, X(0.165), Y(0.47));
-
-  ctx.restore();
-}
-
-/* ---------- کامیون کمپرسی نارنجی (پشت سر) ---------- */
 function drawTruck(ctx, o){
   const s=o.s;
   ctx.save(); ctx.translate(o.x,o.y); ctx.rotate(-(o.angle||0)); ctx.scale(s,s);
@@ -1768,9 +1998,9 @@ function drawTraffic(ctx, W, H, groundYfn, PX, off, t, carM){
   for(let i=0;i<6;i++){
     const m = -22 + i*11 + slotRnd()*3;
     const relM = m - carM;
-    const sx = W*0.605 + relM*PX;
+    const sx = W*0.455 + relM*PX;
     if(sx<-W*0.45||sx>W*1.5) continue;
-    if(Math.abs(sx-W*0.605) < W*0.52) continue;   // روی ماشین بازیکن نیفتد
+    if(Math.abs(sx-W*0.345) < W*0.40) continue;   // روی ماشین بازیکن نیفتد
     const def = CAR_DEFS[1+Math.floor(slotRnd()*8)];
     drawCar(ctx, def, {
       x:sx, y:groundYfn(sx)-H*0.135, s:PX*0.74, angle:Math.atan(0), paint:
@@ -1783,7 +2013,7 @@ function drawTraffic(ctx, W, H, groundYfn, PX, off, t, carM){
     const speed=1.4+i*0.5;
     const m = 16 + ((t*speed + i*13)%30);
     const relM = m - carM;
-    const sx = W*0.605 + relM*PX;
+    const sx = W*0.455 + relM*PX;
     if(sx<-W*0.5||sx>W*1.6) continue;
     const def = CAR_DEFS[Math.floor((i*3)%CAR_DEFS.length)];
     const sc = PX*(0.62 - i*0.06);
@@ -1799,9 +2029,9 @@ function drawTraffic(ctx, W, H, groundYfn, PX, off, t, carM){
 function drawScene(ctx, W, H, st){
   if(!SCENE.shops || SCENE.W!==W || SCENE.H!==H){ sceneBuild(W,H); SCENE.W=W; SCENE.H=H; }
 
-  const PX = W*0.114;                       // پیکسل بر متر
+  const PX = W*0.075;                       // پیکسل بر متر
   const slopePx = Math.tan(st.slope)*PX*1.10;
-  const carSX = W*0.605;
+  const carSX = W*0.345;
   const carSY = H*0.775;
   const carM = st.carM || 0;
   // شیب به سمت راست بالا می‌رود ⇒ y کوچکتر
@@ -1819,8 +2049,8 @@ function drawScene(ctx, W, H, st){
   const polls=[];
   SCENE.shops.forEach(b=>{
     const BS = PX*0.52;
-    const sx0 = W*0.545 + (b.x0 - carM)*BS;
-    const sx1 = W*0.545 + (b.x0+b.w - carM)*BS;
+    const sx0 = W*0.285 + (b.x0 - carM)*BS;
+    const sx1 = W*0.285 + (b.x0+b.w - carM)*BS;
     if(sx1 < -W*0.35 || sx0 > W*1.15) return;
     let bh = b.h;
     if(Math.abs((sx0+sx1)/2 - W*0.655) < W*0.16) bh = Math.min(bh, 0.185);
@@ -1830,7 +2060,7 @@ function drawScene(ctx, W, H, st){
   });
   // تیرهای برق
   for(let m=-20; m<70; m+=9){
-    const sx = W*0.605 + (m-carM)*PX;
+    const sx = W*0.345 + (m-carM)*PX;
     if(sx<-80||sx>W+80) continue;
     polls.push(drawPole(ctx, sx, gy(sx)-H*0.14, H, W*0.05));
   }
@@ -1845,31 +2075,56 @@ function drawScene(ctx, W, H, st){
 
   // چراغ راهنما (روی پیاده‌رو سمت راست)
   const tlM = 2.3;
-  const tlSX = W*0.605 + (tlM-carM)*PX;
+  const tlSX = W*0.345 + (tlM-carM)*PX;
   const tl = drawTrafficLight(ctx, tlSX, gy(tlSX)-H*0.150, Math.max(12,W*0.048), st.light, st.t);
 
   /* ---- کامیون پشت سر ---- */
   const carRearSX = carSX - (st.model.L/2)*PX;
-  const truckFrontSX = carRearSX - st.gap*PX;
+  const truckFrontSX = carRearSX - (st.truckGap||3.0)*PX;
   const truckCX = truckFrontSX - 3.2*PX;
   const tAngle = Math.atan(slopePx/PX);
   drawTruck(ctx, {x:truckCX, y:gy(truckCX), s:PX, angle:tAngle, spin:st.truckSpin||0});
+
+  /* ---- ماشین جلو (ترافیک سربالایی) ---- */
+  if(st.leadModel){
+    const lg = Math.max(-1, st.leadGap||7);
+    const leadSX = carSX + (lg + st.model.L*0.5 + st.leadModel.L*0.5)*PX;
+    if(leadSX < W*1.9 && leadSX > -W*0.4){
+      // سایهٔ چراغ ترمز روی آسفالت
+      if(st.leadBrake){
+        ctx.save(); ctx.globalCompositeOperation='lighter';
+        const bx = leadSX - (st.leadModel.L*0.5)*PX;
+        const g2=ctx.createRadialGradient(bx, gy(bx)+H*0.012, 0, bx, gy(bx)+H*0.012, PX*2.0);
+        g2.addColorStop(0,'rgba(255,58,58,.30)'); g2.addColorStop(1,'rgba(255,58,58,0)');
+        ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(bx, gy(bx)+H*0.012, PX*2.0, 0, 7); ctx.fill();
+        ctx.restore();
+      }
+      drawCar(ctx, st.leadModel, {
+        x:leadSX, y:gy(leadSX), s:PX, angle:tAngle,
+        paint: st.leadPaint||'#eef2f7', rim:'steel', hub:'simple',
+        spin:0, brake:!!st.leadBrake, lightsOn:true, headOn:false
+      });
+    }
+  }
 
   /* ---- خودروی بازیکن ---- */
   const bump = st.carShake ? Math.sin(st.t*45)*st.carShake : 0;
   drawCar(ctx, st.model, {
     x:carSX, y:gy(carSX)-bump, s:PX, angle:tAngle,
     paint: paintOf(st.paint).hex, rim:st.rim, hub:st.hub,
-    spin: st.wheelSpin||0, brake: st.brakeOn, headOn:false
+    spin: st.wheelSpin||0, brake: st.brakeOn, headOn:true
   });
 
   // چراغ جلوهای ماشین روی آسفالت
-  if(st.headOn){
+  if(true){
     ctx.save(); ctx.globalCompositeOperation='lighter';
-    const g=ctx.createRadialGradient(carSX+PX*2.2, gy(carSX)+H*0.02,0,
-      carSX+PX*2.2, gy(carSX)+H*0.02, PX*2.6);
-    g.addColorStop(0,'rgba(255,240,190,.20)'); g.addColorStop(1,'rgba(255,240,190,0)');
-    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(carSX+PX*2.2, gy(carSX)+H*0.02, PX*2.6,0,7); ctx.fill();
+    const bx = carSX + (st.model.L*0.5 + 2.0)*PX;
+    const by = gy(bx)+H*0.028;
+    const g=ctx.createRadialGradient(bx,by,0, bx,by, PX*3.4);
+    g.addColorStop(0,'rgba(255,238,185,.16)'); g.addColorStop(0.5,'rgba(255,238,185,.06)');
+    g.addColorStop(1,'rgba(255,238,185,0)');
+    ctx.save(); ctx.translate(bx,by); ctx.scale(1.9,0.55); ctx.translate(-bx,-by);
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(bx,by,PX*3.4,0,7); ctx.fill(); ctx.restore();
     ctx.restore();
   }
 
@@ -1939,39 +2194,83 @@ function addCoins(n){ store.coins=Math.max(0,store.coins+n); save(); refreshWall
 
 /* ---------------- صدا ---------------- */
 const Sfx = {
-  ctx:null, engineOsc:null, engineGain:null, filt:null, sub:null, subGain:null, muted:false,
+  ctx:null, muted:false,
+  osc1:null, osc2:null, sub:null, engGain:null, engFilt:null,
+  rasp:null, raspGain:null, raspFilt:null,
+  windGain:null, master:null, lfo:null, lfoGain:null,
   ensure(){
     if(this.ctx) return;
     try{
       const AC = window.AudioContext||window.webkitAudioContext;
-      this.ctx = new AC();
-      // موتور
-      this.engineGain = this.ctx.createGain(); this.engineGain.gain.value=0;
-      this.filt = this.ctx.createBiquadFilter(); this.filt.type='lowpass';
-      this.filt.frequency.value=900; this.filt.Q.value=1.2;
-      this.engineOsc = this.ctx.createOscillator(); this.engineOsc.type='sawtooth';
-      this.engineOsc.frequency.value=110;
-      this.sub = this.ctx.createOscillator(); this.sub.type='square';
-      this.sub.frequency.value=55;
-      this.subGain = this.ctx.createGain(); this.subGain.gain.value=0.35;
-      this.engineOsc.connect(this.filt); this.sub.connect(this.subGain);
-      this.subGain.connect(this.filt); this.filt.connect(this.engineGain);
-      this.engineGain.connect(this.ctx.destination);
-      this.engineOsc.start(); this.sub.start();
+      const ctx = this.ctx = new AC();
+      this.master = ctx.createGain(); this.master.gain.value = 0.9;
+      this.master.connect(ctx.destination);
+
+      /* ── بلوک موتور ── */
+      this.engGain = ctx.createGain(); this.engGain.gain.value = 0;
+      this.engFilt = ctx.createBiquadFilter();
+      this.engFilt.type='lowpass'; this.engFilt.frequency.value=700; this.engFilt.Q.value=2.6;
+      // دو ساو با دیتونِ کوچک (ضربان طبیعی)
+      this.osc1 = ctx.createOscillator(); this.osc1.type='sawtooth'; this.osc1.frequency.value=30;
+      this.osc2 = ctx.createOscillator(); this.osc2.type='sawtooth'; this.osc2.frequency.value=30;
+      this.osc2.detune.value = 9;
+      // ساب (نیم فرکانس) برای «غرش»
+      this.sub = ctx.createOscillator(); this.sub.type='triangle'; this.sub.frequency.value=15;
+      const subG = ctx.createGain(); subG.gain.value = 0.55;
+      this.osc1.connect(this.engFilt);
+      this.osc2.connect(this.engFilt);
+      this.sub.connect(subG); subG.connect(this.engFilt);
+      this.engFilt.connect(this.engGain);
+      this.engGain.connect(this.master);
+      // لرزش دور آرام (idle lope)
+      this.lfo = ctx.createOscillator(); this.lfo.type='sine'; this.lfo.frequency.value=7.5;
+      this.lfoGain = ctx.createGain(); this.lfoGain.gain.value=0;
+      this.lfo.connect(this.lfoGain); this.lfoGain.connect(this.engGain.gain);
+      this.osc1.start(); this.osc2.start(); this.sub.start(); this.lfo.start();
+
+      /* ── نویز اگزوز/مکش ── */
+      const sr = ctx.sampleRate, len = sr*2;
+      const buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+      let last=0;
+      for(let k=0;k<len;k++){ const w=Math.random()*2-1; last = last*0.55 + w*0.45; d[k]=last; }
+      const src = ctx.createBufferSource(); src.buffer=buf; src.loop=true;
+      this.raspFilt = ctx.createBiquadFilter(); this.raspFilt.type='bandpass';
+      this.raspFilt.frequency.value=1000; this.raspFilt.Q.value=1.1;
+      this.raspGain = ctx.createGain(); this.raspGain.gain.value=0;
+      src.connect(this.raspFilt); this.raspFilt.connect(this.raspGain); this.raspGain.connect(this.master);
+      src.start();
+
+      /* ── باد و لاستیک ── */
+      const wsrc = ctx.createBufferSource(); wsrc.buffer=buf; wsrc.loop=true;
+      const wf = ctx.createBiquadFilter(); wf.type='highpass'; wf.frequency.value=900;
+      this.windGain = ctx.createGain(); this.windGain.gain.value=0;
+      wsrc.connect(wf); wf.connect(this.windGain); this.windGain.connect(this.master);
+      wsrc.start();
     }catch(e){}
   },
-  engine(rpm, throttle, on){
-    if(!this.ctx||this.muted){ if(this.engineGain) this.engineGain.gain.value=0; return; }
-    const f = on ? clamp(rpm*0.135, 42, 900) : 0;
-    const t = this.ctx.currentTime;
-    if(on){
-      this.engineOsc.frequency.setTargetAtTime(f, t, 0.05);
-      this.sub.frequency.setTargetAtTime(f*0.5, t, 0.05);
-      this.filt.frequency.setTargetAtTime(500+throttle*2600+rpm*0.20, t, 0.08);
-      this.engineGain.gain.setTargetAtTime(0.030+throttle*0.075, t, 0.09);
-    }else{
-      this.engineGain.gain.setTargetAtTime(0.0, t, 0.12);
+  /* rpm, گاز, روشن, سرعت (m/s) */
+  engine(rpm, throttle, on, speed){
+    if(!this.ctx) return;
+    if(this.muted || !on){
+      if(this.engGain){ this.engGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.10); }
+      if(this.raspGain){ this.raspGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.10); }
+      if(this.windGain){ this.windGain.gain.setTargetAtTime(Math.min(0.02,(speed||0)*0.0012), this.ctx.currentTime, 0.2); }
+      return;
     }
+    const t = this.ctx.currentTime;
+    const r = clamp(rpm, 400, MAX_RPM);
+    const fire = Math.max(18, (r/60)*2);            // فرکانس احتراق موتور ۴ سیلندر
+    this.osc1.frequency.setTargetAtTime(fire, t, 0.04);
+    this.osc2.frequency.setTargetAtTime(fire*1.004, t, 0.04);
+    this.sub.frequency.setTargetAtTime(fire*0.5, t, 0.05);
+    this.engFilt.frequency.setTargetAtTime(260 + r*0.42 + throttle*2200, t, 0.06);
+    const vib = 0.055 + throttle*0.075 + (r/MAX_RPM)*0.045;
+    this.engGain.gain.setTargetAtTime(vib, t, 0.05);
+    this.lfoGain.gain.setTargetAtTime(r < 1200 ? 0.012 : 0.002, t, 0.2);
+    this.lfo.frequency.setTargetAtTime(6 + (r/MAX_RPM)*4, t, 0.2);
+    this.raspFilt.frequency.setTargetAtTime(700 + throttle*1400 + r*0.25, t, 0.08);
+    this.raspGain.gain.setTargetAtTime(0.006 + throttle*0.030, t, 0.08);
+    this.windGain.gain.setTargetAtTime(Math.min(0.028,(speed||0)*0.0022), t, 0.15);
   },
   beep(freq,dur,type,vol){
     if(!this.ctx||this.muted) return;
@@ -1980,7 +2279,7 @@ const Sfx = {
     g.gain.setValueAtTime(0,this.ctx.currentTime);
     g.gain.linearRampToValueAtTime(vol||0.12,this.ctx.currentTime+0.01);
     g.gain.exponentialRampToValueAtTime(0.0001,this.ctx.currentTime+(dur||0.18));
-    o.connect(g); g.connect(this.ctx.destination);
+    o.connect(g); g.connect(this.master||this.ctx.destination);
     o.start(); o.stop(this.ctx.currentTime+(dur||0.2)+0.02);
   },
   crash(){
@@ -1989,19 +2288,27 @@ const Sfx = {
     const d=buf.getChannelData(0);
     for(let i=0;i<len;i++){ d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.2); }
     const src=this.ctx.createBufferSource(); src.buffer=buf;
-    const g=this.ctx.createGain(); g.gain.value=0.5;
+    const g=this.ctx.createGain(); g.gain.value=0.65;
     const f=this.ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=1400;
-    src.connect(f); f.connect(g); g.connect(this.ctx.destination); src.start();
+    src.connect(f); f.connect(g); g.connect(this.master||this.ctx.destination); src.start();
     this.beep(90,0.3,'sawtooth',0.25);
   },
   starter(){
     if(!this.ctx||this.muted) return;
-    const o=this.ctx.createOscillator(), g=this.ctx.createGain();
-    o.type='square'; o.frequency.setValueAtTime(60,this.ctx.currentTime);
-    o.frequency.linearRampToValueAtTime(150,this.ctx.currentTime+0.35);
-    g.gain.setValueAtTime(0.10,this.ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001,this.ctx.currentTime+0.45);
-    o.connect(g); g.connect(this.ctx.destination); o.start(); o.stop(this.ctx.currentTime+0.5);
+    const t=this.ctx.currentTime;
+    for(let i=0;i<4;i++){
+      const o=this.ctx.createOscillator(), g=this.ctx.createGain();
+      o.type='square'; o.frequency.value=52+Math.random()*10;
+      g.gain.setValueAtTime(0,t+i*0.09);
+      g.gain.linearRampToValueAtTime(0.10,t+i*0.09+0.01);
+      g.gain.exponentialRampToValueAtTime(0.001,t+i*0.09+0.08);
+      o.connect(g); g.connect(this.master||this.ctx.destination);
+      o.start(t+i*0.09); o.stop(t+i*0.09+0.1);
+    }
+    setTimeout(()=>{ if(this.ctx && !this.muted){
+      this.beep(64,0.5,'sawtooth',0.10);
+      setTimeout(()=>this.beep(96,0.35,'triangle',0.08),120);
+    }},420);
   }
 };
 
@@ -2112,34 +2419,32 @@ const FINAL_DRIVE = 4.10;
 const WHEEL_RAD = 0.29;
 const IDLE_RPM = 850, MAX_RPM = 6400;
 
+/* =====================================================================
+   حالت بازی: بی‌نهایت — یک سربالایی، ماشینی جلو، کامیونی عقب
+   ===================================================================== */
 const G = {
   playing:false, paused:false, over:false,
-  t:0, elapsed:0, level:1, armed:false, score:0, runCoins:0, hearts:3,
+  t:0, elapsed:0, armed:false, score:0, runCoins:0, hearts:3,
   carM:0, v:0, gear:0, rpm:IDLE_RPM, engineOn:true,
   clutch:0, brake:0, gas:0,
-  gapStart:0.9, gap:0.9, slope:0.12,
-  light:'red', phase:'hold', phaseT:0, greenWindow:6,
+  slope:0.105, difficulty:1, minuteMark:0,
+  /* ماشین جلو */
+  leadM:9.0, leadV:0, leadState:'cruise', leadT:0, leadBrake:false, leadModel:null, leadPaint:'white',
+  /* کامیون عقب */
+  truckGap:2.2,
   wheelSpin:0, truckSpin:0, carShake:0,
-  rolledBack:false, launchedAt:-1, greenAt:-1,
-  idleFailT:0, levelAnnounceT:0, minuteMark:0, crashing:false, transition:false,
-  lastFb:'', bornAt:0
+  rolledBack:false, dist:0, coinsAt:0, safeT:0, combo:0,
+  idleFailT:0, crashing:false, lastFb:'', shakeT:0
 };
 
 const pressed = { clutch:new Set(), brake:new Set(), gas:new Set() };
 const keyHold = { clutch:false, brake:false, gas:false };
 
-function levelCfg(lv){
-  const k = lv-1;
-  return {
-    slope: clamp(0.105 + k*0.010, 0.09, 0.30),
-    gapStart: clamp(0.95 - k*0.055, 0.22, 0.95),
-    redTime: clamp(3.0 - k*0.10, 1.3, 3.0),
-    greenWindow: clamp(7.5 - k*0.22, 3.6, 7.5),
-    need: 1.7
-  };
-}
+/* سختی با گذشت زمان (هر ۶۰ ثانیه) */
+function difficultyNow(){ return clamp(1 + Math.floor(G.elapsed/60)*0.22, 1, 2.4); }
+function slopeNow(){ return clamp(0.100 + Math.floor(G.elapsed/60)*0.011, 0.10, 0.24); }
 
-/* ---------------- شروع / ریست ---------------- */
+/* ---------------- منو ---------------- */
 function showMenuStats(){
   const a=$('#menuCoins'), b=$('#menuBest'), c=$('#menuCar');
   if(a) a.textContent = faNum(store.coins);
@@ -2149,74 +2454,55 @@ function showMenuStats(){
 function showMenuButtons(){ const r=$('#btnResume'), p=$('#btnPlay');
   if(!r||!p) return; const paused = G.playing && G.paused;
   r.style.display = paused?'flex':'none'; p.style.display = paused?'none':'flex'; }
+
+/* ---------------- شروع بازی ---------------- */
 function startRun(){
   load();
   $('#btnResume').style.display='none'; $('#btnPlay').style.display='flex';
   Sfx.ensure();
   G.playing=true; G.over=false; G.paused=false;
-  G.elapsed=0; G.level=1; G.score=0; G.runCoins=0; G.hearts=3; G.minuteMark=0;
-  resetLevel(true);
-  showScreen(null);
-  Sfx.starter();
-  setTimeout(()=>{ if(G.playing) fb('آماده باش!', '#ffd23f'); }, 260);
-  Radio.syncBar();
-}
-function resetLevel(fresh){
-  const c=levelCfg(G.level);
-  G.slope=c.slope; G.gapStart=c.gapStart; G.gap=c.gapStart;
-  G.greenWindow=c.greenWindow;
+  G.elapsed=0; G.score=0; G.runCoins=0; G.hearts=3; G.minuteMark=0;
+  G.difficulty=1; G.dist=0; G.coinsAt=0; G.combo=0; G.safeT=0;
   G.carM=0; G.v=0; G.gear=0; G.rpm=IDLE_RPM; G.engineOn=true;
   G.clutch=0; G.brake=0; G.gas=0;
-  G.light='red'; G.phase='hold'; G.phaseT=0; G.armed=false;
-  G.rolledBack=false; G.launchedAt=-1; G.greenAt=-1; G.idleFailT=0; G.crashing=false; G.greenStartM=0; G.armed=false;
-  G.transition=false;
-
-  G.carShake=0;
-  syncStartBtn();
-}
-function nextLevel(){
-  const bonus = G.rolledBack?0:25;
-  const quick = (G.greenAt>=0 && G.launchedAt>=0 && (G.launchedAt-G.greenAt)<1.4)?20:0;
-  const pts = 40 + G.level*8 + bonus + quick;
-  G.score += pts;
-  const c = 6 + Math.floor(G.level*1.6);
-  G.runCoins += c; addCoins(c);
-  fb(`عالی بود! +${faNum(pts)}`, '#37e08a');
-  announce(`مرحله ${faNum(G.level+1)}`, `سکه +${faNum(c)} • شیب تندتر و کامیون نزدیک‌تر`);
-  G.level++;
-  Sfx.beep(880,0.12,'sine',0.12); setTimeout(()=>Sfx.beep(1180,0.16,'sine',0.12),110);
-  setTimeout(()=>{ if(G.playing) resetLevel(false); }, 950);
+  G.armed=false; G.rolledBack=false; G.crashing=false; G.carShake=0; G.lastFb='';
+  G.slope=slopeNow();
+  /* ماشین جلو: تصادفی از ماشین‌های ایرانی */
+  const pool = CAR_DEFS.filter(c=>c.id!=='pride');
+  G.leadModel = pool[Math.floor(Math.random()*pool.length)];
+  G.leadPaint = ['white','silver','graphite','navy','cream','red'][Math.floor(Math.random()*6)];
+  G.leadM = 6.0; G.leadV = 0; G.leadState='cruise'; G.leadT=0; G.leadBrake=false;
+  G.truckGap = 2.2;
+  showScreen(null);
+  Sfx.starter();
+  setTimeout(()=>{ if(G.playing) fb('ترمز را بگیر و آماده شو', '#ffd23f'); }, 300);
+  setTimeout(()=>{ if(G.playing) announce('سربالایی تهران', 'ماشین جلو را دنبال کن و به کامیون جا نده'); }, 900);
+  Radio.syncBar();
 }
 
-/* ---------------- فیزیک ---------------- */
+/* ---------------- فیزیک و منطق ---------------- */
 function update(dt){
   G.t += dt; G.elapsed += dt;
-  if(G.transition){ // بین دو مرحله
-    ['clutch','brake','gas'].forEach(k=>{ G[k]=lerp(G[k],0,clamp(dt*6,0,1)); });
-    return;
-  }
 
-  // سختی هر ۶۰ ثانیه
+  /* سختی زمانی */
   const mm = Math.floor(G.elapsed/60);
   if(mm > G.minuteMark){
-    G.minuteMark = mm; G.level++;
+    G.minuteMark = mm; G.difficulty = difficultyNow();
+    G.slope = slopeNow();
+    G.score += 40;
     fb('سخت‌تر شد!', '#ffb01f');
-    announce('مرحله '+faNum(G.level), '۶۰ ثانیه گذشت — سختی بالا رفت');
-    G.score += 30;
-    const c=levelCfg(G.level);
-    G.slope=c.slope; G.greenWindow=c.greenWindow;
+    announce('دقیقهٔ '+faNum(mm+1), 'شیب تندتر شد، ترافیک سنگین‌تر');
+    const c = 4; G.runCoins += c; addCoins(c);
   }
 
-  // ورودی پدال‌ها (آنالوگ)
+  /* پدال‌ها (آنالوگ) */
   const want = k => (pressed[k].size>0 || keyHold[k]) ? 1 : 0;
   const rate = 5.4, rel = 6.5;
   ['clutch','brake','gas'].forEach(k=>{
-    const w=want(k);
-    const r = w? rate : rel;
+    const w=want(k), r = w? rate : rel;
     G[k] += (w - G[k]) * clamp(dt*r,0,1);
     G[k] = clamp(G[k],0,1);
   });
-  // کلیدها هم روی UI
   $$('.pedal').forEach(el=>{
     const k=el.dataset.p;
     el.classList.toggle('pressed', G[k]>0.06);
@@ -2225,26 +2511,24 @@ function update(dt){
     pips.forEach((p,i)=>p.classList.toggle('on', i<n));
   });
 
-  // ترمز دستی خودکار تا وقتی راننده ترمز را بگیرد
-  if(!G.armed && G.brake>0.18){ G.armed=true; fb('آماده! کلاچ + دنده ۱', '#ffd23f'); }
+  /* ترمز دستی خودکار تا اولین فشار ترمز */
+  if(!G.armed && G.brake>0.18){ G.armed=true; fb('دنده ۱ و گاز بده', '#ffd23f'); }
 
-  /* --- موتور و کلاچ (نیم‌کلاچ) --- */
+  /* موتور و کلاچ */
   const model = curCar();
-  const e = G.gear===0 ? 0 : clamp(1-G.clutch,0,1);   // درگیری کلاچ
+  const e = G.gear===0 ? 0 : clamp(1-G.clutch,0,1);
   const freeRPM = IDLE_RPM + G.gas*(MAX_RPM-IDLE_RPM);
-  const rpmFromV = v => { if(G.gear===0) return 0;
-    return (v/(2*Math.PI*WHEEL_RAD))*60*GEARS[G.gear]*FINAL_DRIVE; };
+  const rpmFromV = v => G.gear===0 ? 0 : (v/(2*Math.PI*WHEEL_RAD))*60*GEARS[G.gear]*FINAL_DRIVE;
   const wheelRpm = rpmFromV(G.v);
-  const minRun = 480 + G.gas*1900*(1-e*0.85);   // موتور با گاز خاموش نمی‌شود
+  const minRun = 480 + G.gas*1900*(1-e*0.85);
   if(G.engineOn){
     let target;
     if(G.gear>0 && e>0.02) target = clamp(lerp(freeRPM, Math.max(wheelRpm,0), e), minRun, MAX_RPM);
     else target = freeRPM;
     G.rpm = lerp(G.rpm, target, 1-Math.exp(-dt*6));
-    // خاموش کردن موتور: کلاچ را ول کنی و گاز ندهی (اشتباه کلاسیک)
-    if(G.gear>0 && e>0.72 && G.gas<0.07 && G.rpm<600){
+    if(G.gear>0 && e>0.86 && G.gas<0.05 && G.v<1.2 && G.rpm<620){
       G.engineOn=false; G.rpm=Math.max(G.rpm,100);
-      fb('موتور خاموش شد!', '#ff5566');
+      fb('موتور خاموش شد — کلاچ و استارت', '#ff5566');
       Sfx.beep(110,0.4,'sawtooth',0.18);
       syncStartBtn();
     }
@@ -2252,19 +2536,19 @@ function update(dt){
     G.rpm = lerp(G.rpm, 0, 1-Math.exp(-dt*4));
   }
 
-  /* --- نیروها --- */
+  /* نیروها */
   let a = 0;
   const xRpm = clamp((G.rpm-IDLE_RPM)/(MAX_RPM-IDLE_RPM),0,1);
   const torqueCurve = 0.80 + 0.60*xRpm - 0.62*xRpm*xRpm;
   const throttle = 0.20 + 0.80*G.gas;
   const engTorque = 132*model.power*torqueCurve*throttle;
-  if(G.engineOn && G.gear>0 && e>0.01){
-    const wheelForce = e*(engTorque*GEARS[G.gear]*FINAL_DRIVE/WHEEL_RAD)/model.mass;
-    a += wheelForce;
+  G.shiftT = Math.max(0, (G.shiftT||0) - dt);
+  if(G.engineOn && G.gear>0 && e>0.01 && G.shiftT<=0){
+    a += e*(engTorque*GEARS[G.gear]*FINAL_DRIVE/WHEEL_RAD)/model.mass;
   }
-  a -= 9.81*Math.sin(G.slope);                          // گرانش
-  a -= 0.34*Math.sign(G.v);                             // مقاومت غلتشی
-  a -= 0.020*G.v*Math.abs(G.v);                         // هوا
+  a -= 9.81*Math.sin(G.slope);
+  a -= 0.34*Math.sign(G.v);
+  a -= 0.020*G.v*Math.abs(G.v);
 
   const prevV = G.v;
   if(Math.abs(G.v) < 0.09 && G.brake>0.04 && Math.abs(a)<6){ G.v=0; }
@@ -2279,87 +2563,134 @@ function update(dt){
     }
   }
   if(Math.abs(G.v)<0.02) G.v=0;
+  if(!G.armed){ G.v=0; G.carM=0; }
 
-  if(!G.armed){ G.v=0; }
   G.carM += G.v*dt;
-  if(G.carM < -0.001){ G.rolledBack=true; }
-
-  /* --- فاصله تا کامیون --- */
-  G.gap = G.gapStart + G.carM;
+  if(G.carM < -0.02) G.rolledBack = true;
   G.wheelSpin = (G.wheelSpin||0) + G.v*dt/WHEEL_RAD;
-  G.truckSpin = (G.truckSpin||0) + 0;
+  if(G.v > 0.1) G.dist += G.v*dt;
 
-  /* --- چراغ و مرحله --- */
-  if(G.armed) G.phaseT += dt;
-  if(G.phase==='hold'){
-    if(G.carM>0.30 && G.lastFb!=='jump'){ G.lastFb='jump'; fb('چراغ قرمز است!', '#ffb01f'); }
-    G.light = G.phaseT > levelCfg(G.level).redTime*0.62 ? 'yellow' : 'red';
-    if(G.phaseT >= levelCfg(G.level).redTime){
-      G.phase='go'; G.phaseT=0; G.light='green'; G.greenAt=G.elapsed; G.greenStartM=G.carM;
-      fb('برو!', '#37e08a');
-      Sfx.beep(760,0.14,'square',0.14); setTimeout(()=>Sfx.beep(1040,0.2,'square',0.14),140);
-    }
-  }else if(G.phase==='go'){
-    if(G.carM >= (G.greenStartM||0) + levelCfg(G.level).need){
-      G.transition=true; G.v=0; G.gas=0; G.brake=0;
-      nextLevel(); return;
-    }
-    if(G.phaseT > G.greenWindow){
-      // دیر جنبیدی
-      fb('دیر کردی!', '#ffb01f');
-      loseHeart('چراغ سبز تموم شد');
-      resetLevel(false);
-      return;
-    }
-  }
+  /* امتیاز و سکه بر اساس مسافت */
+  G.score += G.v*dt*2.4;
+  if(G.dist - G.coinsAt >= 100){ const n=2; G.coinsAt=G.dist; G.runCoins+=n; addCoins(n); }
 
-  /* --- برخورد --- */
-  if(G.gap <= 0.02 && !G.crashing){
-    G.gap=0.02;
-    crash();
-    return;
-  }
+  /* ماشین جلو */
+  updateLead(dt, false);
 
-  /* --- بازخوردها --- */
+  /* کامیون عقب */
+  if(G.v < -0.05) G.truckGap -= Math.abs(G.v)*dt*0.70;     // عقب رفتن = کامیون نزدیک
+  else if(G.v > 0.05) G.truckGap = Math.min(2.6, G.truckGap + G.v*dt*0.45);
+  if(Math.abs(G.v)<0.15 && G.armed && G.leadState==='stop'){
+    G.stopT=(G.stopT||0)+dt;
+    if(G.stopT>7) G.truckGap = Math.max(0.9, G.truckGap - dt*0.18);
+  } else G.stopT=0;
+  G.truckGap = clamp(G.truckGap, 0.1, 2.6);
+  G.truckSpin = (G.truckSpin||0) + G.v*dt/WHEEL_RAD*0.9;
+
+  /* برخوردها */
+  if(G.truckGap <= 0.15 && !G.crashing){ G.truckGap=0.15; hitTruck(); return; }
+  if(gapAhead() <= 0.10 && !G.crashing){ hitLead(); return; }
+
+  /* بازخوردها */
   G.carShake = Math.max(0, G.carShake - dt*2.2);
   if(G.v < -0.25 && G.lastFb!=='back'){
     G.lastFb='back'; fb('عقب میری!', '#ff5566'); Sfx.beep(220,0.12,'square',0.1);
   }
-  if(G.v > 0.4) G.lastFb='';
-  if(G.gap < 0.30 && G.phase!=='done' && G.lastFb!=='close'){
-    G.lastFb='close'; fb('مواظب کامیون!', '#ffb01f');
-  }
-  if(G.gap > 0.5 && G.lastFb==='close') G.lastFb='';
+  if(G.v > 0.4 && G.lastFb==='back') G.lastFb='';
+  /* لذت رانندگی: پاداش فاصلهٔ ایمن */
+  const ga = gapAhead();
+  if(ga > 2.2 && ga < 7 && G.v > 1){
+    G.safeT += dt;
+    if(G.safeT > 2.5){ G.safeT=0; G.combo++; G.score += 6*G.combo;
+      if(G.combo%3===0) fb('رانندگی تمیز +'+faNum(6*G.combo), '#37e08a'); }
+  }else G.safeT = Math.max(0, G.safeT-dt*0.6);
+
+  updateHUD();
 }
 
-function loseHeart(reason){
-  G.hearts--;
-  if(G.hearts<=0){ gameOver(reason); }
+/* فاصلهٔ سپر تا سپر با ماشین جلو */
+function gapAhead(){
+  const a = G.leadM - G.carM - (curCar().L*0.5 + (G.leadModel? G.leadModel.L*0.5 : 2));
+  return Math.max(-1, a);
 }
-function crash(){
+
+/* رفتار ماشین جلو: کروز، ترمز، توقف کوتاه */
+function updateLead(dt, idle){
+  const d = difficultyNow();
+  G.leadT += dt;
+  const target = clamp(4.6 * (2.05-d), 1.2, 5.6);
+  if(G.leadState==='cruise'){
+    G.leadV = Math.min(target, G.leadV + dt*1.1);
+    if(G.leadT > clamp(6.5 - d*1.3, 3.4, 6.5) && !idle){ G.leadState='stop'; G.leadT=0; }
+  }else if(G.leadState==='stop'){
+    G.leadV = Math.max(0, G.leadV - dt*2.4);
+    G.leadBrake = true;
+    if(G.leadV <= 0.02){ G.leadV=0; G.leadBrake=true;
+      if(G.leadT > clamp(1.1 + Math.random()*1.5, 1.0, 2.8)){ G.leadState='go'; G.leadT=0; } }
+  }else{ // go
+    G.leadBrake = false;
+    G.leadV = Math.min(target, G.leadV + dt*1.4);
+    if(G.leadV >= target*0.92){ G.leadState='cruise'; G.leadT=0; }
+  }
+  if(G.leadState==='cruise') G.leadBrake = false;
+  G.leadM += G.leadV*dt;
+  /* ماشین جلو هیچ‌وقت خیلی دور نمی‌شود (ترافیک سربالایی) */
+  const maxGap = clamp(5.2 - (d-1)*1.4, 3.2, 5.2);
+  if(gapAhead() > maxGap){
+    G.leadM = G.carM + maxGap + (curCar().L*0.5 + G.leadModel.L*0.5);
+    G.leadV = 0; G.leadBrake = true;
+    if(G.leadState==='cruise'){ G.leadState='stop'; G.leadT=0; }
+  }
+  if(idle){ G.leadM = G.carM + 6.0; }
+}
+
+function resetAfterCrash(){
+  G.gear=0; G.engineOn=true; G.rpm=IDLE_RPM; G.clutch=0; G.gas=0; G.v=0;
+  syncStartBtn();
+}
+function hitLead(){
   if(G.crashing) return;
-  G.crashing=true;
-  G.engineOn=false;
-  G.carShake=1;
-  Sfx.crash();
-  fb('زدی به کامیون!', '#ff5566');
+  G.crashing = true; G.carShake=1; Sfx.crash();
+  G.v = 0; G.leadV = 0; G.leadState='stop'; G.leadT=0;
+  fb('زدی به ماشین جلو!', '#ff5566');
+  G.combo = 0;
   G.hearts--;
-  if(G.hearts<=0){ setTimeout(()=>gameOver('به کامیون زدی'),420); }
-  else{ setTimeout(()=>{ G.crashing=false; if(G.playing){ resetLevel(false); fb('جان داری، دوباره!', '#ffd23f'); } },900); }
+  if(G.hearts<=0){ setTimeout(()=>gameOver('به ماشین جلو زدی'), 500); return; }
+  setTimeout(()=>{
+    if(!G.playing) return;
+    G.crashing=false; resetAfterCrash();
+    G.leadM = G.carM + 6.5 + (G.leadModel.L*0.5 + curCar().L*0.5);
+    G.leadState='stop'; G.leadT=1.2; G.leadV=0;
+    fb('دنده ۱ و دوباره راه بیفت', '#ffd23f');
+  }, 1200);
 }
+function hitTruck(){
+  if(G.crashing) return;
+  G.crashing = true; G.carShake=1; Sfx.crash();
+  G.v=0;
+  fb('کامیون زد بهت!', '#ff5566');
+  G.combo=0; G.hearts--;
+  if(G.hearts<=0){ setTimeout(()=>gameOver('عقب رفتی و کامیون زد'), 500); return; }
+  setTimeout(()=>{
+    if(!G.playing) return;
+    G.crashing=false; resetAfterCrash(); G.truckGap = 2.4;
+    fb('جان داری — این بار نیم‌کلاچ!', '#ffd23f');
+  }, 1200);
+}
+
 function gameOver(reason){
   if(G.over) return;
   G.over=true; G.playing=false;
-  Sfx.engine(0,0,false);
-  store.best = Math.max(store.best, G.score); save();
+  Sfx.engine(0,0,false,0);
+  store.best = Math.max(store.best, Math.floor(G.score)); save();
   $('#overWhy').textContent = reason||'—';
-  $('#overTitle').textContent = reason==='به کامیون زدی' ? 'به کامیون زدی!' : 'تموم شد!';
-  $('#overEmoji').textContent = reason==='به کامیون زدی' ? '💥' : '🏁';
-  $('#overSub').textContent = 'مرحله '+faNum(G.level)+' • '+timeStr(G.elapsed);
-  $('#overScore').textContent = faNum(G.score);
+  $('#overTitle').textContent = 'پایان مسیر!';
+  $('#overEmoji').textContent = reason && reason.indexOf('جلو')>=0 ? '💥' : (reason && reason.indexOf('کامیون')>=0 ? '🚚' : '🏁');
+  $('#overSub').textContent = Math.floor(G.dist)+' متر • '+timeStr(G.elapsed);
+  $('#overScore').textContent = faNum(Math.floor(G.score));
   $('#overCoins').textContent = faNum(G.runCoins);
   $('#overBest').textContent = faNum(store.best);
-  $('#overLevel').textContent = faNum(G.level);
+  if($('#overLevel')) $('#overLevel').textContent = faNum(G.combo);
   showScreen('over');
   refreshWallets();
 }
@@ -2378,11 +2709,13 @@ function renderScene(){
   const m=fit(sceneCv);
   sctx.setTransform(m.d,0,0,m.d,0,0);
   const st = {
-    t: G.t, slope: G.slope, carM: G.carM, gap: G.gap,
+    t: G.t, slope: G.slope, carM: G.carM,
+    truckGap: G.truckGap, leadGap: gapAhead(), leadModel: G.leadModel,
+    leadPaint: paintOf(G.leadPaint).hex, leadBrake: G.leadBrake,
     model: curCar(), paint: carCfg(store.current).paint,
     rim: carCfg(store.current).rim, hub: carCfg(store.current).hub,
-    wheelSpin: G.wheelSpin, truckSpin: 0, brakeOn: G.brake>0.15,
-    light: G.light, carShake: G.carShake, showGapLine:true
+    wheelSpin: G.wheelSpin, truckSpin: G.truckSpin, brakeOn: G.brake>0.15,
+    light: 'green', carShake: G.carShake, showGapLine:true
   };
   drawScene(sctx, m.w, m.h, st);
 }
@@ -2526,19 +2859,23 @@ function syncStartBtn(){
   b.textContent = G.engineOn ? '🔑 استارت' : '🔑 استارت بزن';
 }
 function updateHUD(){
-  $('#hudScore').textContent = faNum(G.score);
-  $('#hudLevel').textContent = faNum(G.level);
+  $('#hudScore').textContent = faNum(Math.floor(G.score));
+  $('#hudLevel').textContent = faNum(Math.floor(G.dist));
   $('#hudTime').textContent = timeStr(G.elapsed);
   const hh=clamp(G.hearts,0,3);
   $('#hudHearts').textContent = '❤️'.repeat(hh) + '🖤'.repeat(3-hh);
-  const dv=$('#distBox'), cm = Math.max(0,Math.round(G.gap*100));
-  $('#distVal').textContent = faNum(cm);
-  dv.classList.toggle('warn', cm<=45 && cm>25);
-  dv.classList.toggle('danger', cm<=25);
+  const ga = gapAhead();
+  const dv=$('#distBox');
+  $('#distVal').textContent = G.armed ? Math.max(0,ga).toFixed(1) : '—';
+  dv.classList.toggle('warn', ga<=2.6 && ga>1.4);
+  dv.classList.toggle('danger', ga<=1.4);
+  const bar=$('#distBar'); if(bar) bar.style.width = clamp(ga/8*100,4,100)+'%';
   $('#miniGear').textContent = G.gear===0?'خلاص':faNum(G.gear);
-  $('#miniSpeed').textContent = faNum(Math.abs(G.v)*3.6);
+  $('#miniSpeed').textContent = faNum(Math.round(Math.abs(G.v)*3.6));
+  const mt=$('#miniTruck'); if(mt) mt.textContent = G.truckGap.toFixed(1);
+  const tc=$('#truckChip'); if(tc) tc.classList.toggle('danger', G.truckGap<1.2);
   $('#btnSound').textContent = Sfx.muted? '🔇':'🔊';
-  const ah=$('#armHint'); if(ah) ah.classList.toggle('on', G.playing && !G.armed && !G.transition);
+  const ah=$('#armHint'); if(ah) ah.classList.toggle('on', G.playing && !G.armed);
 }
 
 /* ---------------- حلقه اصلی ---------------- */
@@ -2555,7 +2892,7 @@ function loop(ts){
     drawTacho();
     drawShifter();
     updateHUD();
-    Sfx.engine(G.rpm, G.gas, G.engineOn && G.playing && !G.paused);
+    Sfx.engine(G.rpm, G.gas, G.engineOn && G.playing && !G.paused, Math.abs(G.v));
   }
 }
 
@@ -2596,9 +2933,9 @@ function drawCarPreview(cv, modelId, w, h, opts){
   for(let i=0;i<8;i++){ const y=m.h*0.72+i*m.h*0.05;
     ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(m.w,y); ctx.stroke(); }
   const model=carOf(modelId);
-  const s = Math.min(m.w/(model.L*1.18), m.h/(model.H*1.95));
+  const s = Math.min(m.w/(model.L*1.16), m.h/(model.H*2.30));
   drawCar(ctx, model, {
-    x:m.w*0.5, y:m.h*0.84, s:s, angle:0,
+    x:m.w*0.5, y:m.h*0.80, s:s, angle:0,
     paint:paintOf(cfg.paint).hex, rim:cfg.rim, hub:cfg.hub, spin:0.4,
     brake:(opts&&opts.brake)||false, headOn:false
   });
@@ -2791,7 +3128,7 @@ function bindInputs(){
   };
   $('#btnSound').onclick=()=>{
     Sfx.muted=!Sfx.muted; store.muted=Sfx.muted; save();
-    if(Sfx.muted) Sfx.engine(0,0,false);
+    if(Sfx.muted) Sfx.engine(0,0,false,0);
     const rb=$('#btnRadioMute'); if(rb) rb.textContent=Sfx.muted?'🔇':'🔊';
   };
   $('#btnRetry').onclick=()=>startRun();
@@ -2820,8 +3157,11 @@ function bindInputs(){
   $('#nowNext').onclick=()=>Radio.next();
 }
 function setGear(g){
-  if(g!==0 && G.clutch<0.45){ fb('اول کلاچ را بگیر', '#ffb01f'); return; }
-  G.gear=g;
+  if(g===G.gear) return;
+  if(g<0 || g>3) return;
+  G.gear = g;
+  G.shiftT = 0.20;                       // قطع کوتاه گشتاور هنگام دنده‌عوض‌کردن
+  Sfx.beep(g===0?180:520, 0.05, 'square', 0.05);
 }
 
 /* ---------------- شروع ---------------- */
@@ -2860,5 +3200,5 @@ if(document.fonts && document.fonts.ready){ document.fonts.ready.then(boot); set
 else boot();
 
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71359e858836f02',t:'MTc5ODQ5MDEyMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71359e858836f02',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7138a0fff843cc1',t:'MTc5ODQ5MjA5NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7138a0fff843cc1',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
