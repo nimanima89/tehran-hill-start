@@ -123,7 +123,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#04060d;colo
   background:radial-gradient(120% 60% at 50% 0%,rgba(80,140,255,.13),transparent 70%)}
 
 /* پدال‌ها */
-#pedals{flex:0 0 48%;display:flex;gap:8%;padding:32px 9% 2px;align-items:stretch;perspective:620px}
+#pedals{flex:0 0 48%;display:flex;gap:8%;padding:42px 9% 2px;align-items:stretch;perspective:620px}
 .pedal{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;
   cursor:pointer;touch-action:none;min-width:0}
 .pedal::before{content:"";position:absolute;left:4%;right:4%;bottom:30px;height:16px;border-radius:50%;
@@ -193,13 +193,25 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#04060d;colo
 .shift-label{font-size:8.5px;fill:#8e9cbb;font-weight:700;letter-spacing:.5px}
 
 /* دکمه‌های کمکی کابین */
-#cockpitBtns{position:absolute;top:6px;left:8px;display:flex;gap:6px;z-index:4}
+#cockpitBtns{position:absolute;top:5px;left:8px;right:8px;display:flex;gap:6px;z-index:8;
+  align-items:stretch}
 .cbtn{pointer-events:auto;border:1px solid rgba(255,255,255,.18);background:rgba(10,16,30,.85);
   color:#dfe8ff;border-radius:10px;padding:5px 9px;font-size:10.5px;font-weight:800;
-  font-family:var(--fnt);cursor:pointer;display:flex;align-items:center;gap:4px}
-.cbtn:active{transform:scale(.95)}
-.cbtn.start{background:linear-gradient(180deg,#1d3a2c,#0f2a1e);border-color:#2f7a55;color:#8ef0bb}
+  font-family:var(--fnt);cursor:pointer;display:flex;align-items:center;gap:4px;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none}
+.cbtn:active,.cbtn.tap{transform:scale(.97)}
+.cbtn.start{background:linear-gradient(180deg,#1d3a2c,#0f2a1e);border-color:#2f7a55;color:#8ef0bb;
+  flex:1 1 auto;justify-content:center;min-height:36px;font-size:12px;border-radius:11px;
+  letter-spacing:.2px;transition:transform .08s, box-shadow .2s, background .2s}
 .cbtn.start.off{background:linear-gradient(180deg,#3a1d22,#2a0f13);border-color:#7a2f36;color:#ff9aa4}
+.cbtn.start.off.ready{background:linear-gradient(180deg,#4a2513,#301006);border-color:#ff9f43;color:#ffd9a8;
+  animation:startPulse 1.15s infinite}
+.cbtn.start.off:not(.ready){background:linear-gradient(180deg,#251a2b,#160e1c);border-color:#4a3a5c;color:#b9a6cf}
+@keyframes startPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,159,67,0)}
+  50%{box-shadow:0 0 0 5px rgba(255,159,67,.30), 0 0 22px rgba(255,159,67,.35)}}
+#btnSound{flex:0 0 auto;min-width:42px;min-height:36px;justify-content:center;font-size:14px;border-radius:11px}
+@media (max-height:680px){ .cbtn.start{min-height:32px;font-size:11px} }
 
 /* ===== صفحه‌ها ===== */
 .screen{position:absolute;inset:0;z-index:20;display:none;flex-direction:column;
@@ -714,31 +726,31 @@ function mixHex(a,b,t){const A=hex2rgb(a),B=hex2rgb(b);return rgb2hex(A[0]+(B[0]
 /* ---------- رنگ‌ها / رینگ / قالپاق ---------- */
 const PAINTS = [
   {id:'white',  name:'سفید',       hex:'#eef2f7', cost:0},
-  {id:'silver', name:'نقره‌ای',    hex:'#c2c9d6', cost:120},
-  {id:'graphite',name:'خاکستری',   hex:'#5b6472', cost:140},
-  {id:'black',  name:'مشکی',       hex:'#1e2229', cost:160},
-  {id:'navy',   name:'سرمه‌ای',    hex:'#22376b', cost:160},
-  {id:'red',    name:'قرمز',       hex:'#c22a2a', cost:200},
-  {id:'wine',   name:'زرشکی',      hex:'#6b1526', cost:200},
-  {id:'taxi',   name:'زرد تاکسی',  hex:'#f0c000', cost:260},
-  {id:'green',  name:'سبز',        hex:'#1e7a4c', cost:200},
-  {id:'blue',   name:'آبی',        hex:'#1c6ed2', cost:200},
-  {id:'orange', name:'نارنجی',     hex:'#dd6a17', cost:250},
-  {id:'cream',  name:'کرم',        hex:'#e7dbc0', cost:180},
-  {id:'purple', name:'بنفش',       hex:'#5a2e91', cost:300},
-  {id:'mint',   name:'فیروزه‌ای',  hex:'#10a3a0', cost:300},
+  {id:'silver', name:'نقره‌ای',    hex:'#c2c9d6', cost:40},
+  {id:'graphite',name:'خاکستری',   hex:'#5b6472', cost:45},
+  {id:'black',  name:'مشکی',       hex:'#1e2229', cost:55},
+  {id:'navy',   name:'سرمه‌ای',    hex:'#22376b', cost:55},
+  {id:'red',    name:'قرمز',       hex:'#c22a2a', cost:70},
+  {id:'wine',   name:'زرشکی',      hex:'#6b1526', cost:70},
+  {id:'taxi',   name:'زرد تاکسی',  hex:'#f0c000', cost:90},
+  {id:'green',  name:'سبز',        hex:'#1e7a4c', cost:70},
+  {id:'blue',   name:'آبی',        hex:'#1c6ed2', cost:70},
+  {id:'orange', name:'نارنجی',     hex:'#dd6a17', cost:85},
+  {id:'cream',  name:'کرم',        hex:'#e7dbc0', cost:60},
+  {id:'purple', name:'بنفش',       hex:'#5a2e91', cost:95},
+  {id:'mint',   name:'فیروزه‌ای',  hex:'#10a3a0', cost:95},
 ];
 const RIMS = [
   {id:'steel',  name:'فولادی',      cost:0},
-  {id:'sport',  name:'اسپرت ۵ پره', cost:320},
-  {id:'mesh',   name:'مشبک',        cost:440},
-  {id:'chrome', name:'کروم',        cost:600},
+  {id:'sport',  name:'اسپرت ۵ پره', cost:110},
+  {id:'mesh',   name:'مشبک',        cost:150},
+  {id:'chrome', name:'کروم',        cost:200},
 ];
 const HUBS = [
   {id:'none',   name:'بدون قالپاق', cost:0},
-  {id:'simple', name:'قالپاق ساده', cost:90},
-  {id:'chrome', name:'قالپاق کروم', cost:210},
-  {id:'sport',  name:'قالپاق اسپرت',cost:260},
+  {id:'simple', name:'قالپاق ساده', cost:35},
+  {id:'chrome', name:'قالپاق کروم', cost:70},
+  {id:'sport',  name:'قالپاق اسپرت',cost:95},
 ];
 const paintOf = id => PAINTS.find(p=>p.id===id) || PAINTS[0];
 const rimOf   = id => RIMS.find(p=>p.id===id) || RIMS[0];
@@ -795,7 +807,7 @@ const CAR_DEFS = [
           crease:0.480, arch:'flush', grille:'slat', badge:'#c9303a', roofAnt:'front' } },
 
   /* ── تیبا: سه‌جلد جمع‌وجور، دماغهٔ گرد ── */
-  { id:'tiba', name:'تیبا', full:'سایپا تیبا', brand:'سایپا', cost:900,
+  { id:'tiba', name:'تیبا', full:'سایپا تیبا', brand:'سایپا', cost:200,
     L:4.14, H:1.49, wheelR:0.290, axleF:0.775, axleR:0.202,
     power:1.04, mass:960, topSpeed:44, accel:2.45,
     p:{ frontIn:0.030, bumpTop:0.385, noseY:0.540, hoodX:0.930, hoodY:0.575,
@@ -806,7 +818,7 @@ const CAR_DEFS = [
           crease:0.485, arch:'flare', grille:'hexsmall', badge:'#c9303a', roofAnt:'front' } },
 
   /* ── سایپا ۱۱۱: مینی هاچبک بلند ── */
-  { id:'saipa111', name:'سایپا ۱۱۱', full:'سایپا ۱۱۱', brand:'سایپا', cost:1500,
+  { id:'saipa111', name:'سایپا ۱۱۱', full:'سایپا ۱۱۱', brand:'سایپا', cost:300,
     L:3.56, H:1.47, wheelR:0.275, axleF:0.780, axleR:0.190,
     power:1.02, mass:880, topSpeed:40, accel:2.35,
     p:{ frontIn:0.030, bumpTop:0.390, noseY:0.545, hoodX:0.910, hoodY:0.580,
@@ -817,7 +829,7 @@ const CAR_DEFS = [
           crease:0.500, arch:'flare', grille:'hexsmall', badge:'#c9303a', roofAnt:'rear' } },
 
   /* ── ۲۰۶: هاچبک گرد، چراغ عقب قرمز پیچیده روی گلگیر ── */
-  { id:'p206', name:'پژو ۲۰۶', full:'پژو ۲۰۶ تیپ ۵', brand:'پژو', cost:2400,
+  { id:'p206', name:'پژو ۲۰۶', full:'پژو ۲۰۶ تیپ ۵', brand:'پژو', cost:400,
     L:3.83, H:1.43, wheelR:0.290, axleF:0.800, axleR:0.185,
     power:1.10, mass:1000, topSpeed:46, accel:2.55,
     p:{ frontIn:0.045, bumpTop:0.335, noseY:0.490, hoodX:0.925, hoodY:0.525,
@@ -828,7 +840,7 @@ const CAR_DEFS = [
           crease:0.505, arch:'flare', grille:'slat', badge:'#c8cdd6', roofAnt:'rear' } },
 
   /* ── رانا پلاس (ایران‌خودرو): سدان بلند روی پلتفرم تندر ۹۰ ── */
-  { id:'rana', name:'رانا', full:'ایران‌خودرو رانا پلاس', brand:'ایران‌خودرو', cost:2900,
+  { id:'rana', name:'رانا', full:'ایران‌خودرو رانا پلاس', brand:'ایران‌خودرو', cost:500,
     L:4.29, H:1.52, wheelR:0.300, axleF:0.790, axleR:0.190,
     power:1.12, mass:1060, topSpeed:46, accel:2.60,
     p:{ frontIn:0.030, bumpTop:0.370, noseY:0.525, hoodX:0.925, hoodY:0.560,
@@ -839,7 +851,7 @@ const CAR_DEFS = [
           crease:0.520, arch:'flare', grille:'hex', badge:'#9aa6b8', roofAnt:'rear' } },
 
   /* ── ۲۰۷ صندوق‌دار ── */
-  { id:'p207', name:'پژو ۲۰۷', full:'پژو ۲۰۷ صندوق‌دار', brand:'پژو', cost:3600,
+  { id:'p207', name:'پژو ۲۰۷', full:'پژو ۲۰۷ صندوق‌دار', brand:'پژو', cost:600,
     L:4.28, H:1.47, wheelR:0.295, axleF:0.795, axleR:0.188,
     power:1.15, mass:1050, topSpeed:48, accel:2.75,
     p:{ frontIn:0.045, bumpTop:0.355, noseY:0.510, hoodX:0.915, hoodY:0.545,
@@ -850,7 +862,7 @@ const CAR_DEFS = [
           crease:0.510, arch:'flare', grille:'mesh', badge:'#c8cdd6', roofAnt:'rear' } },
 
   /* ── سمند: سه‌جلد ایستاده، ستون C ضخیم ── */
-  { id:'samand', name:'سمند', full:'سمنـد ال‌ایکس', brand:'ایران‌خودرو', cost:4100,
+  { id:'samand', name:'سمند', full:'سمنـد ال‌ایکس', brand:'ایران‌خودرو', cost:700,
     L:4.50, H:1.42, wheelR:0.300, axleF:0.790, axleR:0.185,
     power:1.18, mass:1120, topSpeed:47, accel:2.65,
     p:{ frontIn:0.030, bumpTop:0.340, noseY:0.495, hoodX:0.920, hoodY:0.530,
@@ -861,7 +873,7 @@ const CAR_DEFS = [
           crease:0.500, arch:'flush', grille:'slat', badge:'#8fa2bb', roofAnt:'rear' } },
 
   /* ── پژو پارس (بدنهٔ ۴۰۵): گُوِهٔ کشیده، قوس چرخ عقب پوشیده ── */
-  { id:'pars', name:'پژو پارس', full:'پژو پارس ELX', brand:'پژو', cost:4900,
+  { id:'pars', name:'پژو پارس', full:'پژو پارس ELX', brand:'پژو', cost:800,
     L:4.41, H:1.40, wheelR:0.300, axleF:0.800, axleR:0.182,
     power:1.22, mass:1140, topSpeed:50, accel:2.85,
     p:{ frontIn:0.030, bumpTop:0.320, noseY:0.475, hoodX:0.930, hoodY:0.510,
@@ -872,7 +884,7 @@ const CAR_DEFS = [
           crease:0.490, arch:'covered', grille:'chrome', badge:'#c8cdd6', roofAnt:'rear' } },
 
   /* ── دنا پلاس: سه‌جلد مدرن، جلوپنجرهٔ شش‌گوش مشکی ── */
-  { id:'dena', name:'دنا پلاس', full:'دنا پلاس توربو', brand:'ایران‌خودرو', cost:6400,
+  { id:'dena', name:'دنا پلاس', full:'دنا پلاس توربو', brand:'ایران‌خودرو', cost:1000,
     L:4.55, H:1.47, wheelR:0.305, axleF:0.790, axleR:0.182,
     power:1.30, mass:1180, topSpeed:52, accel:3.00,
     p:{ frontIn:0.028, bumpTop:0.350, noseY:0.505, hoodX:0.920, hoodY:0.540,
@@ -883,7 +895,7 @@ const CAR_DEFS = [
           crease:0.515, arch:'flare', grille:'hex', badge:'#9aa6b8', roofAnt:'rear' } },
 
   /* ── شاهین: کابین جلو-آمده، خط شانهٔ تیز ── */
-  { id:'shahin', name:'شاهین', full:'سایپا شاهین', brand:'سایپا', cost:8200,
+  { id:'shahin', name:'شاهین', full:'سایپا شاهین', brand:'سایپا', cost:1100,
     L:4.44, H:1.48, wheelR:0.310, axleF:0.795, axleR:0.180,
     power:1.34, mass:1200, topSpeed:54, accel:3.10,
     p:{ frontIn:0.030, bumpTop:0.355, noseY:0.510, hoodX:0.930, hoodY:0.545,
@@ -894,7 +906,7 @@ const CAR_DEFS = [
           crease:0.530, arch:'flare', grille:'hex', badge:'#c8cdd6', roofAnt:'rear' } },
 
   /* ── سانتافه: شاسی‌بلند بزرگ (هم ترافیک، هم قابل خرید) ── */
-  { id:'santafe', name:'سانتافه', full:'هیوندای سانتافه', brand:'هیوندای', cost:9500,
+  { id:'santafe', name:'سانتافه', full:'هیوندای سانتافه', brand:'هیوندای', cost:1200,
     L:4.69, H:1.68, wheelR:0.360, axleF:0.774, axleR:0.204,
     power:1.45, mass:1700, topSpeed:48, accel:2.60,
     p:{ frontIn:0.035, bumpTop:0.400, noseY:0.600, hoodX:0.930, hoodY:0.700,
@@ -905,7 +917,7 @@ const CAR_DEFS = [
           crease:0.520, arch:'flare', grille:'hex', badge:'#2b6fd6', roofAnt:'rear' } },
 
   /* ── رنو پیک: وانت/ونِ کوچک ── */
-  { id:'renaultpk', name:'رنو پیک', full:'رنو پیک (وانت)', brand:'رنو', cost:5200,
+  { id:'renaultpk', name:'رنو پیک', full:'رنو پیک (وانت)', brand:'رنو', cost:900,
     L:3.54, H:1.44, wheelR:0.265, axleF:0.812, axleR:0.155,
     power:0.92, mass:1050, topSpeed:38, accel:2.10,
     p:{ frontIn:0.022, bumpTop:0.385, noseY:0.530, hoodX:0.930, hoodY:0.560,
@@ -1918,6 +1930,176 @@ function drawMilad(ctx,W,H,st,off){
   ctx.restore();
 }
 
+
+/* ---------- کوه‌های البرز (پشت شهر — نشانهٔ اصلی تهران) ---------- */
+function drawAlborz(ctx,W,H,off){
+  const baseY = H*0.52;
+  const par = off*0.035;
+  // سه رشته‌کوه با عمق متفاوت (قله‌ها باید از پشت‌بام‌ها بیرون بزنند)
+  const ranges = [
+    { y:0.455, amp:0.195, col:'#2a3658', snow:0.55, s:0.9,  off: 0 },
+    { y:0.505, amp:0.145, col:'#232c4a', snow:0.78, s:1.5,  off: 120 },
+    { y:0.545, amp:0.098, col:'#1e2743', snow:1.12, s:2.4,  off: 260 },
+  ];
+  ranges.forEach((r,ri)=>{
+    const yBase = H*r.y;
+    const g = ctx.createLinearGradient(0,yBase-H*0.16,0,yBase+H*0.06);
+    g.addColorStop(0, r.col); g.addColorStop(1, shade(r.col,-0.35));
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(-40, H);
+    const step = 26;
+    const shift = ((par*(1+ri*0.5) + r.off) % (step*2)) - step*2;
+    let first = true;
+    const peaks = [];
+    for(let x=-40+shift; x<W+80; x+=step){
+      const ph = (x+r.off*3)/ (90*r.s);
+      const hh = Math.sin(ph)*0.55 + Math.sin(ph*2.3+1.7)*0.30 + Math.sin(ph*4.1+0.4)*0.15;
+      const y = yBase - (0.35 + hh*0.65)*H*r.amp;
+      if(first){ ctx.lineTo(x, y); first=false; } else ctx.lineTo(x, y);
+      peaks.push([x,y]);
+    }
+    ctx.lineTo(W+80, H); ctx.closePath(); ctx.fill();
+
+    // قله‌های برف‌گیر
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(peaks[0][0], peaks[0][1]);
+    peaks.forEach(pk=>ctx.lineTo(pk[0],pk[1]));
+    ctx.lineTo(peaks[peaks.length-1][0], H); ctx.lineTo(peaks[0][0], H); ctx.closePath(); ctx.clip();
+    peaks.forEach(([x,y],i)=>{
+      const hh = (yBase - y) / (H*r.amp);
+      if(hh < r.snow) return;
+      const sg = ctx.createLinearGradient(0,y,0,y+H*0.045);
+      sg.addColorStop(0,'rgba(238,246,255,.97)'); sg.addColorStop(1,'rgba(198,220,250,0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x+step*0.55, y+H*0.042);
+      ctx.lineTo(x+step*0.2, y+H*0.030);
+      ctx.lineTo(x-step*0.05, y+H*0.050);
+      ctx.lineTo(x-step*0.55, y+H*0.036);
+      ctx.closePath(); ctx.fill();
+    });
+    ctx.restore();
+  });
+  // مه و آلودگیِ معروف تهران
+  const hz = ctx.createLinearGradient(0, baseY-H*0.10, 0, baseY+H*0.10);
+  hz.addColorStop(0,'rgba(96,116,168,0)'); hz.addColorStop(0.55,'rgba(110,130,180,.30)');
+  hz.addColorStop(1,'rgba(120,140,190,0)');
+  ctx.fillStyle = hz; ctx.fillRect(0, baseY-H*0.10, W, H*0.22);
+}
+
+/* ---------- برج آزادی (دوردست) ---------- */
+function drawAzadi(ctx, x, baseY, H){
+  const h = H*0.115;                 // ارتفاع کل
+  const w = h*0.92;
+  ctx.save();
+  ctx.fillStyle = '#131c33';
+  // پایه‌ها
+  ctx.beginPath();
+  ctx.moveTo(x-w*0.50, baseY);
+  ctx.quadraticCurveTo(x-w*0.28, baseY-h*0.58, x-w*0.13, baseY-h*0.80);
+  ctx.lineTo(x-w*0.055, baseY-h*0.98);
+  ctx.lineTo(x+w*0.055, baseY-h*0.98);
+  ctx.lineTo(x+w*0.13, baseY-h*0.80);
+  ctx.quadraticCurveTo(x+w*0.28, baseY-h*0.58, x+w*0.50, baseY);
+  ctx.closePath(); ctx.fill();
+  // قوس میانی
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath();
+  ctx.moveTo(x-w*0.20, baseY);
+  ctx.quadraticCurveTo(x-w*0.16, baseY-h*0.52, x, baseY-h*0.62);
+  ctx.quadraticCurveTo(x+w*0.16, baseY-h*0.52, x+w*0.20, baseY);
+  ctx.closePath(); ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+  // پنجره‌های روشن
+  ctx.fillStyle = 'rgba(255,205,130,.30)';
+  for(let i=-2;i<=2;i++){
+    if(!i) continue;
+    ctx.fillRect(x+i*w*0.20-w*0.022, baseY-h*0.55, w*0.044, h*0.10);
+  }
+  ctx.restore();
+}
+
+/* ---------- درخت چنار پیاده‌رو (تهران پر از چنار است) ---------- */
+function drawPlaneTree(ctx, x, groundY, s, seed, t){
+  const rnd = mulberry32(seed);
+  const trunkH = s*2.0, trunkW = Math.max(2, s*0.16);
+  // سایه
+  ctx.save();
+  ctx.fillStyle='rgba(0,0,0,.22)';
+  ctx.beginPath(); ctx.ellipse(x, groundY, s*0.55, s*0.11, 0, 0, 7); ctx.fill();
+  // تنه (چنار تنهٔ روشنِ لکه‌دار دارد)
+  const tg = ctx.createLinearGradient(x-trunkW,0,x+trunkW,0);
+  tg.addColorStop(0,'#4b4636'); tg.addColorStop(.45,'#6d6750'); tg.addColorStop(1,'#3b3729');
+  ctx.fillStyle=tg;
+  ctx.beginPath();
+  ctx.moveTo(x-trunkW*0.9, groundY);
+  ctx.quadraticCurveTo(x-trunkW*0.5, groundY-trunkH*0.55, x-trunkW*0.55, groundY-trunkH);
+  ctx.lineTo(x+trunkW*0.55, groundY-trunkH);
+  ctx.quadraticCurveTo(x+trunkW*0.5, groundY-trunkH*0.55, x+trunkW*0.9, groundY);
+  ctx.closePath(); ctx.fill();
+  // لکه‌های پوست چنار
+  ctx.fillStyle='rgba(210,205,180,.22)';
+  for(let i=0;i<5;i++){
+    ctx.beginPath();
+    ctx.ellipse(x-(trunkW*0.5)+rnd()*trunkW, groundY-trunkH*(0.15+rnd()*0.7), trunkW*0.28, trunkW*0.42, 0,0,7);
+    ctx.fill();
+  }
+  // شاخه‌ها
+  ctx.strokeStyle='#4a4536'; ctx.lineWidth=Math.max(1.2,trunkW*0.45); ctx.lineCap='round';
+  for(let i=0;i<3;i++){
+    const dir = i-1;
+    ctx.beginPath();
+    ctx.moveTo(x, groundY-trunkH*0.92);
+    ctx.quadraticCurveTo(x+dir*s*0.28, groundY-trunkH*1.05, x+dir*s*0.5, groundY-trunkH*1.22);
+    ctx.stroke();
+  }
+  // تاج درخت
+  const cy = groundY-trunkH*1.28;
+  const blobs = 5;
+  for(let i=0;i<blobs;i++){
+    const a = (i/blobs)*Math.PI*2 + rnd()*0.6;
+    const bx = x + Math.cos(a)*s*0.32;
+    const by = cy + Math.sin(a)*s*0.20;
+    const rr = s*(0.34+rnd()*0.16);
+    const lg = ctx.createRadialGradient(bx-rr*0.3, by-rr*0.4, rr*0.1, bx, by, rr);
+    lg.addColorStop(0,'#2f5c3e'); lg.addColorStop(0.65,'#22452f'); lg.addColorStop(1,'#15301f');
+    ctx.fillStyle=lg;
+    ctx.beginPath(); ctx.arc(bx,by,rr,0,7); ctx.fill();
+  }
+  // برگ‌های روشنِ نور خیابان
+  ctx.fillStyle='rgba(150,205,150,.16)';
+  ctx.beginPath(); ctx.arc(x-s*0.1, cy-s*0.22, s*0.30, 0, 7); ctx.fill();
+  ctx.restore();
+}
+
+/* ---------- تابلوی خیابان ---------- */
+function drawStreetSign(ctx, x, groundY, H, s){
+  const w = s*1.25, h = s*0.42;
+  ctx.save();
+  // تیر
+  ctx.fillStyle='#3a4152'; ctx.fillRect(x-1.5, groundY-s*3.0, 3, s*3.0);
+  // پلاک آبی
+  const by = groundY-s*3.0;
+  ctx.fillStyle='#12457f';
+  roundRect(ctx, x-w/2, by, w, h, 3); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.7)'; ctx.lineWidth=1; ctx.stroke();
+  ctx.fillStyle='#fff';
+  ctx.font = `800 ${Math.max(6, s*0.22)}px Vazirmatn, sams-serif`;
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('خیابان انقلاب', x, by+h*0.5);
+  ctx.restore();
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+}
+
 function drawSkyline(ctx,W,H,st,off){
   const rnd=mulberry32(555);
   const baseY=H*0.62, par=off*0.55;
@@ -2439,9 +2621,11 @@ function drawScene(ctx, W, H, st){
 
   const off = carM*PX;   // جابه‌جایی افقی دنیا
 
-  // آسمان
+  // آسمان + کوه‌های البرز (نشانهٔ تهران)
   drawSky(ctx,W,H,st.t);
+  drawAlborz(ctx,W,H, off*0.12);
   drawMilad(ctx,W,H,st.t, off*0.03 + W*0.0);
+  drawAzadi(ctx, W*0.20 - off*0.06, H*0.615, H);
   drawSkyline(ctx,W,H,st.t, off);
 
   // ساختمان‌ها
@@ -2458,6 +2642,20 @@ function drawScene(ctx, W, H, st){
       floors:b.floors, tone:b.tone, hasBalcony:b.hasBalcony, awn:b.awn,
       seed:b.seed, seed2:b.seed2}, sx0, (sx1-sx0), baseOf(sx0), H, st.t);
   });
+  // چنارهای پیاده‌رو + تابلوی خیابان
+  const TREE_BS = PX*0.52;
+  for(let m=-26; m<86; m+=6.5){
+    const sx = W*0.285 + (m - carM)*TREE_BS;
+    if(sx < -W*0.25 || sx > W*1.2) continue;
+    const sd = 900 + Math.floor(m*7);
+    drawPlaneTree(ctx, sx, gy(sx)-H*0.175-H*0.012, PX*0.92, sd, st.t);
+  }
+  {
+    const sm = 4;
+    const sx = W*0.285 + (sm - carM)*TREE_BS;
+    if(sx > -W*0.2 && sx < W*1.1) drawStreetSign(ctx, sx, gy(sx)-H*0.175-H*0.012, H, PX*0.55);
+  }
+
   // تیرهای برق
   for(let m=-20; m<70; m+=9){
     const sx = W*0.345 + (m-carM)*PX;
@@ -2578,7 +2776,7 @@ const faNum = n => String(Math.round(n)).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'
 /* ---------------- اقتصاد سکه: فقط بر پایهٔ امتیاز ----------------
    هر ۷۰ امتیاز = ۱ سکه؛ هر دقیقه که بگذرد ضریب سکه ۹٪ بالا مى‌رود
    (تا ۱٫۵ برابر) تا بازىِ طولانى هم شیرین بماند. با رانندگىِ متوسط
-   (≈۱۵ امتیاز بر ثانیه + ضریبِ زمان) در حدود یک ساعت، خودروى دوم (۹۰۰ سکه) خریدنى است. */
+   قیمت خودروها: تیبا ۲۰۰ سکه و هر خودروى بعدى +۱۰۰ (۲۰۰، ۳۰۰، …، ۱۲۰۰). */
 const COIN_SCORE_BASE = 70;
 const COIN_MUL_MAX = 1.5;
 function coinMul(){ return Math.min(COIN_MUL_MAX, 1 + 0.09*Math.floor((G.elapsed||0)/60)); }
@@ -2938,7 +3136,7 @@ function startRun(){
   G.milestone=250; G.nearMiss=false;
   G.carM=0; G.v=0; G.gear=0; G.rpm=IDLE_RPM; G.engineOn=true;
   G.clutch=0; G.brake=0; G.gas=0;
-  G.armed=false; G.rolledBack=false; G.crashing=false; G.carShake=0; G.lastFb='';
+  G.armed=false; G.rolledBack=false; G.crashing=false; G.carShake=0; G.lastFb=''; G.stallT=0; G.stopT=0;
   G.slope=slopeNow();
   /* ماشین جلو: تصادفی از ماشین‌های ایرانی */
   const pool = CAR_DEFS.filter(c=>c.id!=='pride');
@@ -2947,6 +3145,7 @@ function startRun(){
   G.leadM = 6.0; G.leadV = 0; G.leadState='cruise'; G.leadT=0; G.leadBrake=false;
   G.truckGap = 2.2;
   showScreen(null);
+  syncStartBtn();
   Sfx.starter();
   setTimeout(()=>{ if(G.playing) fb('ترمز را بگیر و آماده شو', '#ffd23f'); }, 300);
   setTimeout(()=>{ if(G.playing) announce('سربالایی تهران', 'ماشین جلو را دنبال کن و به کامیون جا نده'); }, 900);
@@ -2983,6 +3182,9 @@ function update(dt){
     pips.forEach((p,i)=>p.classList.toggle('on', i<n));
   });
 
+  /* وضعیت دکمهٔ استارت (سبک، ۸ بار در ثانیه) */
+  if(((G.t*8)|0)!==G._sbt){ G._sbt=(G.t*8)|0; syncStartBtn(); }
+
   /* ترمز دستی خودکار تا اولین فشار ترمز */
   if(!G.armed && G.brake>0.18){ G.armed=true; fb('دنده ۱ و گاز بده', '#ffd23f'); }
 
@@ -2998,12 +3200,23 @@ function update(dt){
     if(G.gear>0 && e>0.02) target = clamp(lerp(freeRPM, Math.max(wheelRpm,0), e), minRun, MAX_RPM);
     else target = freeRPM;
     G.rpm = lerp(G.rpm, target, 1-Math.exp(-dt*6));
-    if(G.gear>0 && e>0.86 && G.gas<0.05 && G.v<1.2 && G.rpm<620){
-      G.engineOn=false; G.rpm=Math.max(G.rpm,100);
-      fb('موتور خاموش شد — کلاچ و استارت', '#ff5566');
-      Sfx.beep(110,0.4,'sawtooth',0.18);
-      syncStartBtn();
-    }
+    /* خاموش‌شدن (استال) — حالا راحت‌تر: کلاچ زودتر رها شود یا گاز کم باشد، موتور می‌خوابد */
+    const dH      = clamp((G.difficulty||1)-1, 0, 1.4);
+    const stallE  = clamp(0.78 - 0.10*dH, 0.60, 0.80);      // آستانهٔ رهاکردن کلاچ
+    const stallV  = 1.8 + 0.5*dH;                            // تا این سرعت هم می‌توان خاموش کرد
+    const stallGas= 0.10 + 0.03*dH;                          // گاز کمتر از این = بی‌مصرف
+    const stallRPM= 780 + 90*dH;
+    if(G.gear>0 && e>stallE && G.gas<stallGas && G.v<stallV && G.rpm<stallRPM){
+      G.stallT = (G.stallT||0) + dt;
+      if(G.stallT > 0.16){                                   // کوتاه صبر می‌کنیم تا خاموشیِ ناخواسته نشود
+        G.stallT = 0;
+        G.engineOn=false; G.rpm=Math.max(G.rpm,100);
+        fb('موتور خاموش شد — دکمهٔ استارت را بزن', '#ff5566');
+        Sfx.beep(110,0.4,'sawtooth',0.18);
+        try{ if(navigator.vibrate) navigator.vibrate([30,60,30]); }catch(_){}
+        syncStartBtn();
+      }
+    } else G.stallT = 0;
   }else{
     G.rpm = lerp(G.rpm, 0, 1-Math.exp(-dt*4));
   }
@@ -3052,12 +3265,22 @@ function update(dt){
   /* ماشین جلو */
   updateLead(dt, false);
 
-  /* کامیون عقب */
-  if(G.v < -0.05) G.truckGap -= Math.abs(G.v)*dt*0.70;     // عقب رفتن = کامیون نزدیک
-  else if(G.v > 0.05) G.truckGap = Math.min(2.6, G.truckGap + G.v*dt*0.45);
+  /* کامیون عقب — در سختی بالا از پشت می‌چسبد */
+  const dif  = G.difficulty || 1;
+  const hard = clamp((dif-1.10)/1.20, 0, 1);               // ۰ در شروع، تا ۱ در سخت‌ترین حالت
+  if(G.v < -0.05){
+    G.truckGap -= Math.abs(G.v)*dt*(0.70 + 0.60*hard);      // دنده‌عقب = کامیون سریع می‌رسد
+  } else if(G.v > 0.05){
+    const gain = 0.45 - 0.22*hard;                          // سختی بالا = کمتر عقب می‌کشد
+    G.truckGap = Math.min(2.6, G.truckGap + G.v*dt*gain);
+    if(hard > 0 && Math.abs(G.v) < 4.5)                     // ترافیکِ کُند = کامیون فشار می‌آورد
+      G.truckGap -= dt*hard*0.22;
+  } else {
+    G.truckGap -= dt*(0.04 + hard*0.14);                    // ایستاده = کامیون آرام نزدیک می‌شود
+  }
   if(Math.abs(G.v)<0.15 && G.armed && G.leadState==='stop'){
     G.stopT=(G.stopT||0)+dt;
-    if(G.stopT>7) G.truckGap = Math.max(0.9, G.truckGap - dt*0.18);
+    if(G.stopT>7) G.truckGap = Math.max(0.9, G.truckGap - dt*(0.18 + hard*0.20));
   } else G.stopT=0;
   G.truckGap = clamp(G.truckGap, 0.1, 2.6);
   G.truckSpin = (G.truckSpin||0) + G.v*dt/WHEEL_RAD*0.9;
@@ -3359,8 +3582,12 @@ function refreshWallets(){
 }
 function syncStartBtn(){
   const b=$('#btnStart'); if(!b) return;
-  b.classList.toggle('off', !G.engineOn);
-  b.textContent = G.engineOn ? '🔑 استارت' : '🔑 استارت بزن';
+  const off = !G.engineOn;
+  const ready = off && (G.gear===0 || G.clutch>0.45);
+  if(b._off!==off){ b._off=off; b.classList.toggle('off', off); }
+  if(b._ready!==ready){ b._ready=ready; b.classList.toggle('ready', ready); }
+  const t = G.engineOn ? '✅ موتور روشن' : (ready ? '🔑 استارت بزن' : '🔑 استارت (کلاچ/خلاص)');
+  if(b.textContent!==t) b.textContent = t;
 }
 /* راهنماى گام‌به‌گام رانندگى (سبک ویدیوى مرجع) */
 function updateStepGuide(){
@@ -3368,7 +3595,8 @@ function updateStepGuide(){
   if(!G.playing || G.paused || G.over){ el.classList.remove('on'); return; }
   let n=1, txt='', done=false;
   const e = G.gear>0 ? clamp(1-G.clutch,0,1) : 0;
-  if(!G.armed){ n=1; txt='ترمز و کلاچ را با هم بگیر، دنده ۱ بزن'; }
+  if(!G.engineOn){ n=1; txt='دکمهٔ استارت را بزن (دنده خلاص یا کلاچ گرفته)'; }
+  else if(!G.armed){ n=1; txt='ترمز و کلاچ را با هم بگیر، دنده ۱ بزن'; }
   else if(Math.abs(G.v) < 0.6){ n=2; txt='نیم‌کلاچ: کلاچ را کم‌کم رها کن و گاز بده'; }
   else if(G.gear===1 && G.rpm > 3000){ n=3; txt='دنده ۲ بزن (پدال کلاچ + دستهٔ دنده)'; }
   else if(G.gear===2 && G.rpm > 3400){ n=3; txt='دنده ۳ بزن'; }
@@ -3409,7 +3637,9 @@ function updateHUD(){
   const mt=$('#miniTruck'); if(mt) mt.textContent = G.truckGap.toFixed(1);
   const tc=$('#truckChip'); if(tc) tc.classList.toggle('danger', G.truckGap<1.2);
   $('#btnSound').textContent = Sfx.muted? '🔇':'🔊';
-  const ah=$('#armHint'); if(ah) ah.classList.toggle('on', G.playing && !G.armed);
+  // راهنمای «ترمز را بگیر» فقط وقتی که موتور روشن است و راهنمای گام‌به‌گام چیزی نمی‌گوید
+  const sgOn = $('#stepGuide') && $('#stepGuide').classList.contains('on');
+  const ah=$('#armHint'); if(ah) ah.classList.toggle('on', G.playing && !G.armed && G.engineOn && !sgOn);
   updateStepGuide();
 }
 
@@ -3590,18 +3820,25 @@ function buyCar(id){
 
 /* ---------------- ورودی‌ها ---------------- */
 function bindInputs(){
-  // پدال‌ها
+  // پدال‌ها  (بدون pointer-capture: در موبایل باعث می‌شد لمس دومِ کاربر به دکمهٔ استارت نرسد)
+  const releasePointer = id => { for(const k in pressed) pressed[k].delete(id); };
   $$('.pedal').forEach(el=>{
     const k=el.dataset.p;
-    const down=e=>{ e.preventDefault(); el.setPointerCapture&&el.setPointerCapture(e.pointerId);
-      pressed[k].add(e.pointerId); Sfx.ensure(); };
+    el.addEventListener('pointerdown',e=>{
+      e.preventDefault();
+      pressed[k].add(e.pointerId); Sfx.ensure();
+    });
     const up=e=>{ pressed[k].delete(e.pointerId); };
-    el.addEventListener('pointerdown',down);
     el.addEventListener('pointerup',up);
     el.addEventListener('pointercancel',up);
     el.addEventListener('lostpointercapture',up);
     el.addEventListener('contextmenu',e=>e.preventDefault());
   });
+  // هر انگشتی که هرجا رها شود، پدال همان انگشت آزاد می‌شود (ریسک گیرکردن پدال = صفر)
+  window.addEventListener('pointerup',e=>releasePointer(e.pointerId),true);
+  window.addEventListener('pointercancel',e=>releasePointer(e.pointerId),true);
+  window.addEventListener('blur',()=>{ for(const k in pressed) pressed[k].clear(); });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) for(const k in pressed) pressed[k].clear(); });
   // کیبورد
   window.addEventListener('keydown',e=>{
     if(e.repeat) return;
@@ -3652,15 +3889,26 @@ function bindInputs(){
     $('#btnPlay').style.display='none'; };
   $('#btnResume').onclick=()=>{ G.paused=false; showScreen(null);
     $('#btnResume').style.display='none'; $('#btnPlay').style.display='flex'; };
-  $('#btnStart').onclick=()=>{
+  const doStart = ()=>{
     Sfx.ensure();
-    if(!G.engineOn && G.clutch>0.55){
+    if(G.engineOn){ return; }                       // موتور روشن است
+    // روشن‌کردن: یا کلاچ گرفته، یا دنده خلاص (مثل ماشین واقعی)
+    const neutral = (G.gear===0);
+    if(G.clutch>0.45 || neutral){
       G.engineOn=true; G.rpm=IDLE_RPM; syncStartBtn(); Sfx.starter();
-      fb('روشن شد', '#37e08a');
-    }else if(!G.engineOn){
-      fb('اول کلاچ را بگیر', '#ffb01f');
+      try{ if(navigator.vibrate) navigator.vibrate(22); }catch(_){}
+      fb(neutral && G.clutch<=0.45 ? 'روشن شد (دنده خلاص)' : 'روشن شد ✅', '#37e08a');
+    }else{
+      fb('کلاچ را بگیر یا دنده را خلاص کن', '#ffb01f');
+      G.startBlinkT=1.0;
     }
   };
+  const sb=$('#btnStart');
+  // pointerdown = واکنش فوری روی موبایل (کلیکِ لمسی گاهی با تأخیر/لغو می‌شود)
+  sb.addEventListener('pointerdown', e=>{ e.preventDefault(); doStart(); });
+  sb.addEventListener('click', e=>{ e.preventDefault(); doStart(); });
+  sb.addEventListener('touchstart', e=>{ e.preventDefault(); }, {passive:false});
+  window.__doStart = doStart;
   $('#btnSound').onclick=()=>{
     Sfx.muted=!Sfx.muted; store.muted=Sfx.muted; save();
     if(Sfx.muted) Sfx.engine(0,0,false,0);
@@ -3696,6 +3944,7 @@ function setGear(g){
   if(g<0 || g>3) return;
   G.gear = g;
   G.shiftT = 0.20;                       // قطع کوتاه گشتاور هنگام دنده‌عوض‌کردن
+  syncStartBtn();
   Sfx.beep(g===0?180:520, 0.05, 'square', 0.05);
 }
 
@@ -3760,6 +4009,7 @@ function drawMenuArt(){
 }
 window.__G = G;
 window.addEventListener('resize', ()=>{
+  if(!booted || !sceneCv || !tachoCv) return;      // روی موبایل resize قبل از init هم شلیک می‌شود
   if(currentScreen()===null){ renderScene(); drawTacho(); drawShifter(); }
 });
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ G.paused=true; } });
@@ -3769,5 +4019,5 @@ if(document.fonts && document.fonts.ready){ document.fonts.ready.then(boot); set
 else boot();
 
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7184fc90d956f21',t:'MTc5ODU0MjEzNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7184fc90d956f21',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71b43f6de2ff3b3',t:'MTc5ODU3MzExMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71b43f6de2ff3b3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
