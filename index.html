@@ -892,7 +892,30 @@ const CAR_DEFS = [
         tailTopX:0.006, tailTopY:0.640, tailX:0.003 },
     det:{ bumper:'body', molding:'none', head:'big', tail:'angular', chrome:true,
           crease:0.530, arch:'flare', grille:'hex', badge:'#c8cdd6', roofAnt:'rear' } },
+
+  /* ── سانتافه: شاسی‌بلند بزرگ (هم ترافیک، هم قابل خرید) ── */
+  { id:'santafe', name:'سانتافه', full:'هیوندای سانتافه', brand:'هیوندای', cost:9500,
+    L:4.69, H:1.68, wheelR:0.360, axleF:0.774, axleR:0.204,
+    power:1.45, mass:1700, topSpeed:48, accel:2.60,
+    p:{ frontIn:0.035, bumpTop:0.400, noseY:0.600, hoodX:0.930, hoodY:0.700,
+        cowlX:0.700, cowlY:0.740, wsTopX:0.575, roofY:0.990, roofBX:0.230,
+        hatch:true, hatchX:0.150, hatchY:0.760, beltY:0.735,
+        tailTopX:0.020, tailTopY:0.720, tailX:0.012 },
+    det:{ bumper:'#15181d', molding:'thick', head:'swept', tail:'horizontal', chrome:true,
+          crease:0.520, arch:'flare', grille:'hex', badge:'#2b6fd6', roofAnt:'rear' } },
+
+  /* ── رنو پیک: وانت/ونِ کوچک ── */
+  { id:'renaultpk', name:'رنو پیک', full:'رنو پیک (وانت)', brand:'رنو', cost:5200,
+    L:3.54, H:1.44, wheelR:0.265, axleF:0.812, axleR:0.155,
+    power:0.92, mass:1050, topSpeed:38, accel:2.10,
+    p:{ frontIn:0.022, bumpTop:0.385, noseY:0.530, hoodX:0.930, hoodY:0.560,
+        cowlX:0.720, cowlY:0.630, wsTopX:0.620, roofY:0.985, roofBX:0.290,
+        hatch:false, rgX:0.190, beltY:0.640, deckX:0.030, deckY:0.660,
+        tailTopX:0.010, tailTopY:0.650, tailX:0.005 },
+    det:{ bumper:'#1d2129', molding:'thin', head:'rect', tail:'vertical', chrome:false,
+          crease:0.470, arch:'flush', grille:'slat', badge:'#f0b400', roofAnt:'front' } },
 ];
+
 CAR_DEFS.forEach(c=>{ c.prof = buildProfile(c.p); });
 const carOf = id => CAR_DEFS.find(c=>c.id===id) || CAR_DEFS[0];
 
@@ -1496,6 +1519,8 @@ const HUB_ART = {"simple":"<path fill=\"#cfcfd1\" fill-rule=\"evenodd\" d=\"M0.1
 const SpriteLib = (() => {
   const cars = new Map();      // "id|paint" -> {spriteReady, node}
   const prepped = new Map();   // id -> {w,h,alpha,ratio,mask,vb}
+  const readyCbs = [];         // وقتی اسپرایتِ خودرویی آماده شد خبر بده
+  const notified = new Set();
   const wheels = new Map();    // "rim|hub" -> Image
 
   const dataUri = svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -1626,6 +1651,7 @@ const SpriteLib = (() => {
       ox.putImageData(out, 0, 0);
       holder.node = cv;
       holder.spriteReady = true;
+      notify(id);
     });
     return holder;
   }
@@ -1659,7 +1685,14 @@ const SpriteLib = (() => {
     });
   }
 
-  return { car, wheel, warm, shade, prepare };
+  function onReady(cb){ if(typeof cb === 'function') readyCbs.push(cb); }
+  function notify(id){
+    if(notified.has(id)) return;
+    notified.add(id);
+    readyCbs.forEach(cb => { try{ cb(id); }catch(e){} });
+  }
+
+  return { car, wheel, warm, shade, prepare, onReady };
 })();
 
 /* ---------- رسم خودرو با اسپرایت ---------- */
@@ -3476,7 +3509,7 @@ function renderGarage(){
 function renderBazaar(){
   // خودروها
   const wrap=$('#tabCars');
-  wrap.innerHTML = CAR_DEFS.map(c=>{
+  wrap.innerHTML = CAR_DEFS.slice().sort((a,b)=>a.cost-b.cost).map(c=>{
     const cf=carCfg(c.id), owned=cf.owned, isCur=store.current===c.id;
     return `<div class="card car-item">
       <div class="thumb"><canvas data-bcv="${c.id}" width="208" height="120"></canvas></div>
@@ -3678,28 +3711,52 @@ function init(){
   refreshWallets();
   Radio.syncBar();
 
-  /* اسپرایت‌های SVG: همهٔ ماشین‌ها + چرخ‌ها را از پیش بارگذاری کن */
+  /* اسپرایت‌ها: مدلِ همهٔ خودروها (بازیکن + ترافیک) را از پیش بارگذاری کن */
   try{
-    SpriteLib.warm(CAR_DEFS.map(c=>c.id));
-    Object.keys(store.cars).forEach(k=>{
-      if(store.cars[k].owned) SpriteLib.car(k, paintOf(store.cars[k].paint).hex);
-    });
-    ['pride','saman','pars','dena','shahin'].forEach(()=>{});
-    SpriteLib.car('pride', paintOf('white').hex);
+    SpriteLib.warm(CAR_DEFS.map(c=>c.id).concat(TRAFFIC_DEFS.map(c=>c.id)));
+    allSprites();
   }catch(e){ console.warn('sprite preload', e); }
 
+  /* وقتی مدلِ هر خودرو آماده شد، پیش‌نمایش‌ها و نقاشی منو را دوباره بکش
+     (وگرنه تا اولین فریم، نسخهٔ وکتوریِ قدیمی دیده مى‌شد) */
+  if(SpriteLib.onReady) SpriteLib.onReady(()=>{
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(()=>{
+      try{
+        const sc = currentScreen();
+        if(sc === 'garage') renderGarage();
+        else if(sc === 'bazaar') renderBazaar();
+        drawMenuArt();
+      }catch(e){}
+    }, 120);
+  });
+
   // نقاشی منو
-  const art=$('#menuArt');
-  const actx=art.getContext('2d');
+  drawMenuArt();
+  showScreen('menu');
+  requestAnimationFrame(t=>{ lastT=t; loop(t); });
+}
+let previewTimer = null;
+
+/* همهٔ خودروها را با رنگِ فعلی‌شان به کش اسپرایت بده */
+function allSprites(){
+  if(typeof CAR_DEFS === 'undefined') return;
+  const all = CAR_DEFS.concat(typeof TRAFFIC_DEFS !== 'undefined' ? TRAFFIC_DEFS : []);
+  all.forEach(c=>{
+    try{ SpriteLib.car(c.id, paintOf(carCfg(c.id).paint).hex); }catch(e){}
+  });
+}
+
+/* نقاشیِ پس‌زمینهٔ منو */
+function drawMenuArt(){
+  const art = $('#menuArt'); if(!art) return;
+  const actx = art.getContext('2d');
   drawScene(actx, art.width, art.height, {
     t:1.2, slope:0.16, carM:0.2, gap:0.7, model:curCar(),
     paint:carCfg(store.current).paint, rim:carCfg(store.current).rim,
     hub:carCfg(store.current).hub, wheelSpin:0.3, brakeOn:false,
     light:'green', showGapLine:true
   });
-
-  showScreen('menu');
-  requestAnimationFrame(t=>{ lastT=t; loop(t); });
 }
 window.__G = G;
 window.addEventListener('resize', ()=>{
@@ -3712,5 +3769,5 @@ if(document.fonts && document.fonts.ready){ document.fonts.ready.then(boot); set
 else boot();
 
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a717b9baced75455',t:'MTc5ODUzNTk5MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a717b9baced75455',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7184fc90d956f21',t:'MTc5ODU0MjEzNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7184fc90d956f21',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
